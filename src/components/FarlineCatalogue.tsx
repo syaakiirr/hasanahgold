@@ -445,7 +445,7 @@ export default function FarlineCatalogue() {
                       : selectedItem.name
                   }
                 >
-                  Tanya di WhatsApp
+                  Tanya stok &amp; harga ({selectedItem.code})
                 </WhatsAppLink>
                 <a className="farline-pdp-secondary" href={`/koleksi/#${selectedItem.category}`}>
                   Lihat di halaman Koleksi

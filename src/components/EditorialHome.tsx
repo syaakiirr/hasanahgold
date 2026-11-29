@@ -9,6 +9,7 @@ import '../styles/editorial-home.css';
 
 const questions = [
   ['Bagaimana nak semak stok dan harga?', 'Mesej kami di WhatsApp dengan kategori atau rekaan yang anda suka. Kami akan kongsi gambar terkini, berat, ketulenan dan harga sebelum anda membuat pilihan.'],
+  ['Bagaimana ketulenan dan berat emas disahkan?', 'Setiap rekaan emas 916 disahkan ketulenan dan ditimbang terus di kaunter kami sebelum pembelian, dan anda boleh bertanya maklumat ini terlebih dahulu di WhatsApp.'],
   ['Macam mana nak pilih saiz yang sesuai?', 'Beritahu kami sama ada anda mencari cincin, gelang atau rantai. Anda boleh bertanya tentang pilihan ukuran, kemudian singgah ke kedai untuk mencuba sendiri.'],
   ['Di mana kedai dan bila boleh datang?', `${business.address}. Hubungi ${business.phone} untuk semak waktu buka sebelum berkunjung.`],
 ];

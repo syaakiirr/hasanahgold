@@ -17,7 +17,7 @@ export default function ProductCard({ product }: { product: ProductCardItem }) {
     <WhatsAppLink className="product-photo" subject={product.subject} aria-label={`Tanya tentang ${product.subject}`}>
       <div className="product-detail-image" aria-hidden="true"><JewelleryImage src={product.image} alt={`Perincian ${product.name}`} /></div>
       <JewelleryImage src={product.image} alt={product.alt} />
-      <span className="product-quick-view">Tanya harga &amp; stok</span>
+      <span className="product-quick-view">Semak stok {product.subject.toLowerCase()}</span>
     </WhatsAppLink>
   </article>;
 }
