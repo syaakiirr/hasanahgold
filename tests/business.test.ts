@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { existsSync } from 'node:fs';
 import { business, mapsUrl, navigation, whatsappUrl } from '../src/data/business.ts';
+import { catalogueCollections, catalogueHighlights, catalogueProducts } from '../src/data/catalogue.ts';
 import { jewellery } from '../src/data/jewellery.ts';
 import { collections, products } from '../src/data/products.ts';
 
@@ -44,4 +45,19 @@ test('product enquiry includes product code and auto-fills WhatsApp message', ()
   const text = url.searchParams.get('text') ?? '';
   assert.ok(text.includes('Assalam Hasanah Gold, saya nak bertanya tentang produk #C8274'));
   assert.ok(text.includes('Subang Emas'));
+});
+
+test('catalogue collections, highlights, and images are valid and filterable', () => {
+  assert.ok(catalogueProducts.length >= 13);
+  assert.equal(new Set(catalogueProducts.map((p) => p.code)).size, catalogueProducts.length);
+  const validCollections = new Set(catalogueCollections.map((c) => c.id));
+  const validHighlights = new Set(catalogueHighlights.map((h) => h.id));
+  for (const product of catalogueProducts) {
+    assert.ok(existsSync(`public${product.image}`), `Missing image ${product.image}`);
+    assert.ok(product.collections.length > 0, `${product.id} must belong to at least one collection`);
+    for (const col of product.collections) assert.ok(validCollections.has(col));
+    for (const tag of product.highlights) assert.ok(validHighlights.has(tag));
+  }
+  assert.ok(existsSync('public/robots.txt'));
+  assert.ok(existsSync('public/sitemap.xml'));
 });

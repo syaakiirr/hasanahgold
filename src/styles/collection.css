@@ -74,6 +74,10 @@
 .about-btn-primary:hover { background: var(--brand); color: white; }
 .about-btn-secondary { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 11px 20px; border-radius: 999px; border: 1px solid #cfc4b3; color: #241c15; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; transition: background 180ms, border-color 180ms; }
 .about-btn-secondary:hover { background: #f2ece2; border-color: #241c15; }
+.about-pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 40px; padding-top: 32px; border-top: 1px solid #e4dccf; }
+.about-pillar span { display: block; font-size: 11px; color: var(--collection-muted); letter-spacing: .12em; margin-bottom: 10px; }
+.about-pillar h3 { font-size: 18px; margin: 0 0 8px; color: var(--collection-ink); }
+.about-pillar p { font-size: 13.5px; line-height: 1.7; color: var(--collection-muted); margin: 0; }
 
 @media(max-width: 800px) {
  .collection-topline { padding: 20px 0 36px; font-size: 8px; }.collection-topline > span:last-child { display: none; }
@@ -89,6 +93,7 @@
  .about-map-panel { min-height: 260px; aspect-ratio: 1.35; }
  .about-info-panel { padding: 26px 22px 30px; }
  .about-actions { flex-direction: column; align-items: stretch; }
+ .about-pillars { grid-template-columns: 1fr; gap: 22px; margin-top: 28px; padding-top: 24px; }
 }
 @media(prefers-reduced-motion: reduce) { .cf-arrow { transition: none; } }
 @media(scripting: none) { .cf-frame { overflow-x: auto; }.cf-track { display: flex; gap: 16px; height: auto !important; padding: 0 24px; transform-style: flat !important; }.cf-card { position: static; flex: 0 0 var(--cf-card); transform: none !important; opacity: 1 !important; }.cf-arrow,.cf-pagination,.collection-gesture { display: none; } }

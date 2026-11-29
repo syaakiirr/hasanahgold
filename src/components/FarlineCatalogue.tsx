@@ -454,8 +454,8 @@ export default function FarlineCatalogue() {
               <p className="farline-pdp-trust">SEMAK BERAT &amp; HARGA · CUBA DI KEDAI · PANJI CURVE</p>
               <dl className="farline-pdp-specs">
                 <div>
-                  <dt>KOD PRODUK</dt>
-                  <dd>{selectedItem.code}</dd>
+                  <dt>KOD RUJUKAN</dt>
+                  <dd>{selectedItem.code} — sebut kod ini semasa bertanya di WhatsApp.</dd>
                 </div>
                 <div>
                   <dt>KETULENAN</dt>

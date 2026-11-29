@@ -26,13 +26,13 @@ export default function CollectionPage() {
       <noscript><div className="collection-noscript">{jewellery.map((product) => <WhatsAppLink code={product.code} subject={product.name} key={product.id}>{product.name}</WhatsAppLink>)}</div></noscript>
       <div className="collection-selection container" data-reveal>
         <span className="collection-counter" aria-live="polite">{String(selected + 1).padStart(2, '0')}<span> / 08</span></span>
-        <div className="collection-selection-copy"><p className="eyebrow">{item.code} · {item.english} / {item.design}</p><p>{item.description}</p></div>
-        <WhatsAppLink className="button collection-enquire" code={item.code} subject={item.name}>Tanya tentang koleksi ini</WhatsAppLink>
+        <div className="collection-selection-copy"><p className="eyebrow">Kod rujukan {item.code} · {item.english} / {item.design}</p><p>{item.description}</p></div>
+        <WhatsAppLink className="button collection-enquire" code={item.code} subject={item.name}>Tanya stok &amp; harga ({item.code})</WhatsAppLink>
       </div>
     </section>
     <section className="collection-visit container">
-      <div className="collection-editorial-photo" data-reveal><img src="/images/collection/bangles.webp" alt="Perincian ukiran pada rekaan bangle emas" width="1024" height="1024" loading="lazy" /><span>THE FINER DETAILS</span></div>
-      <div className="collection-visit-copy" data-reveal><p className="eyebrow">Hasanah Gold · Panji Curve</p><h2><span data-text-reveal>Yang indah dipandang.</span><span data-text-reveal><em>Lebih indah dicuba.</em></span></h2><p>Rasa beratnya di tangan, cari saiz yang selesa di jari. Singgah ke kedai untuk memilih barang kemas bersama kami.</p><a className="collection-visit-link" href="/#visit">Temui kami di Kuala Terengganu</a></div>
+      <div className="collection-editorial-photo" data-reveal><img src="/images/collection/bangles.webp" alt="Perincian ukiran pada rekaan bangle emas" width="1024" height="1024" loading="lazy" /><span>PERINCIAN HALUS</span></div>
+      <div className="collection-visit-copy" data-reveal><p className="eyebrow">Hasanah Gold · Panji Curve</p><h2><span data-text-reveal>Yang indah dipandang. </span><span data-text-reveal><em>Lebih indah dicuba.</em></span></h2><p>Rasa beratnya di tangan, cari saiz yang selesa di jari. Singgah ke kedai untuk memilih barang kemas bersama kami.</p><a className="collection-visit-link" href="/#visit">Temui kami di Kuala Terengganu</a></div>
     </section>
   </div>;
 }

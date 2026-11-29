@@ -16,6 +16,7 @@ export default function AboutPage() {
           <p className="eyebrow">Panji Curve · Kuala Terengganu</p>
           <h1><span data-text-reveal>Tentang <em>Hasanah Gold.</em></span></h1>
         </div>
+        <p className="about-subtitle">Butik barang kemas emas di Kuala Terengganu — menghimpunkan rekaan harian dan majlis untuk dilihat, dicuba dan dipilih sendiri di kaunter kami.</p>
       </div>
     </header>
 
@@ -54,6 +55,24 @@ export default function AboutPage() {
           <WhatsAppLink className="about-btn-primary">Tanya di WhatsApp</WhatsAppLink>
           <a className="about-btn-secondary" href={mapsUrl} target="_blank" rel="noopener noreferrer">Arah ke kedai</a>
         </div>
+      </div>
+    </section>
+
+    <section className="about-pillars container" aria-label="Pengalaman di butik Hasanah Gold">
+      <div className="about-pillar" data-reveal>
+        <span>01</span>
+        <h3>Cuba &amp; Padankan di Kaunter</h3>
+        <p>Rasai berat dan keselesaan saiz cincin, gelang atau rantai secara langsung sebelum membuat pilihan.</p>
+      </div>
+      <div className="about-pillar" data-reveal>
+        <span>02</span>
+        <h3>Semak Berat, Ketulenan &amp; Harga</h3>
+        <p>Maklumat berat, ketulenan emas dan harga semasa disahkan terus bersama staf di kaunter atau WhatsApp.</p>
+      </div>
+      <div className="about-pillar" data-reveal>
+        <span>03</span>
+        <h3>Pertanyaan Awal Sebelum Berkunjung</h3>
+        <p>Sebut kod rujukan dari katalog atau hantarkan gambar rekaan di WhatsApp untuk semak stok sebelum datang.</p>
       </div>
     </section>
   </div>;
