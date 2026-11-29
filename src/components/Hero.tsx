@@ -35,7 +35,7 @@ export default function Hero() {
     <div className="hero-copy">
       <p className="eyebrow">Hasanah Gold · Kuala Terengganu</p>
       <h1 key={active}>{slides[active].title}</h1>
-      <div className="hero-actions"><WhatsAppLink className="button button-light">Tanya tentang koleksi</WhatsAppLink></div>
+      <div className="hero-actions"><WhatsAppLink className="button button-light">Tanya harga di WhatsApp</WhatsAppLink></div>
     </div>
     <div className="hero-pagination" aria-label="Pilih paparan">{slides.map((slide, index) => <button key={slide.image} type="button" aria-label={`Paparan ${index + 1}: ${slide.title}`} aria-pressed={active === index} onClick={() => { setActive(index); }}><span /></button>)}</div>
   </section>;

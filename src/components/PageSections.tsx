@@ -31,7 +31,7 @@ export function WhyChooseUsSection() {
 export function StoreVisitSection() {
   return <section id="visit" className="section visit-section"><div className="container visit-grid">
     <div data-reveal><p className="eyebrow">Lokasi kedai</p><h2>Singgah bila ke<br />Kuala Terengganu.</h2></div>
-    <div className="visit-details" data-reveal><h3>Hasanah Gold · Panji Curve</h3><address>{business.address}</address><p>Hubungi kami untuk semak waktu buka sebelum datang.</p><div className="visit-actions"><a className="button button-outline" href={mapsUrl} target="_blank" rel="noopener noreferrer">Buka Google Maps</a><WhatsAppLink className="button">Tanya di WhatsApp</WhatsAppLink></div></div>
+    <div className="visit-details" data-reveal><h3>Hasanah Gold · Panji Curve</h3><address>{business.address}</address><p>Waktu operasi: <strong>{business.hours}</strong>. Hubungi {business.phone} untuk pengesahan lanjut sebelum berkunjung.</p><div className="visit-actions"><a className="button button-outline" href={mapsUrl} target="_blank" rel="noopener noreferrer">Buka Google Maps</a><WhatsAppLink className="button">Tanya di WhatsApp</WhatsAppLink></div></div>
   </div></section>;
 }
 export function SocialGallerySection() {
@@ -45,6 +45,7 @@ export function ContactCTASection() {
       <p>Beritahu kami barang kemas yang anda cari. Kami sedia berkongsi gambar terkini, berat, ketulenan dan harga koleksi yang ada di kedai.</p>
       <div className="contact-meta">
         <div><span>WhatsApp &amp; Telefon</span><a href={`tel:${business.telephone}`}>{business.phone}</a></div>
+        <div><span>Waktu Operasi</span><p>{business.hours}</p></div>
         <div><span>Butik</span><p>Panji Curve, Kuala Terengganu</p></div>
       </div>
       <div className="contact-actions">

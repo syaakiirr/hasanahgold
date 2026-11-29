@@ -2,7 +2,12 @@ import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
-import type { GoldFinish } from './NecklaceViewer3D';
+import {
+  applyGoldFinish,
+  createGoldMaterial,
+  GOLD_TONE_MAPPING_EXPOSURE,
+  type GoldFinish,
+} from './goldMaterials';
 
 interface AccessoriesViewer3DProps {
   finish?: GoldFinish;
@@ -19,69 +24,11 @@ const accessoryOptions: { id: AccessoryId; label: string }[] = [
 ];
 
 function createAccessoryMaterial(finish: GoldFinish, isAccent = false): THREE.MeshPhysicalMaterial {
-  if (finish === 'matte') {
-    return new THREE.MeshPhysicalMaterial({
-      color: '#f5ae18',
-      metalness: 0.85,
-      roughness: 0.24,
-      clearcoat: 0.12,
-      clearcoatRoughness: 0.08,
-      envMapIntensity: 1.55,
-      emissive: new THREE.Color('#7a4800'),
-      emissiveIntensity: 0.16,
-    });
-  }
-  if (finish === 'two-tone' && isAccent) {
-    return new THREE.MeshPhysicalMaterial({
-      color: '#f7f4ee',
-      metalness: 0.94,
-      roughness: 0.09,
-      clearcoat: 0.32,
-      clearcoatRoughness: 0.08,
-      envMapIntensity: 1.6,
-      emissive: new THREE.Color('#22201c'),
-      emissiveIntensity: 0.04,
-    });
-  }
-  return new THREE.MeshPhysicalMaterial({
-    color: '#ffc124',
-    metalness: 0.88,
-    roughness: 0.1,
-    clearcoat: 0.32,
-    clearcoatRoughness: 0.08,
-    envMapIntensity: 1.75,
-    emissive: new THREE.Color('#804c00'),
-    emissiveIntensity: 0.18,
-  });
+  return createGoldMaterial(finish, isAccent);
 }
 
 function applyFinishToMaterial(mat: THREE.MeshPhysicalMaterial, finish: GoldFinish, isAccent = false) {
-  if (finish === 'matte') {
-    mat.color.set('#f5ae18');
-    mat.metalness = 0.85;
-    mat.roughness = 0.24;
-    mat.clearcoat = 0.12;
-    mat.envMapIntensity = 1.55;
-    mat.emissive.set('#7a4800');
-    mat.emissiveIntensity = 0.16;
-  } else if (finish === 'two-tone' && isAccent) {
-    mat.color.set('#f7f4ee');
-    mat.metalness = 0.94;
-    mat.roughness = 0.09;
-    mat.clearcoat = 0.32;
-    mat.envMapIntensity = 1.6;
-    mat.emissive.set('#22201c');
-    mat.emissiveIntensity = 0.04;
-  } else {
-    mat.color.set('#ffc124');
-    mat.metalness = 0.88;
-    mat.roughness = 0.1;
-    mat.clearcoat = 0.32;
-    mat.envMapIntensity = 1.75;
-    mat.emissive.set('#804c00');
-    mat.emissiveIntensity = 0.18;
-  }
-  mat.needsUpdate = true;
+  applyGoldFinish(mat, finish, isAccent);
 }
 
 function buildOrchidBrooch(
@@ -362,7 +309,7 @@ export default function AccessoriesViewer3D({ finish = '916' }: AccessoriesViewe
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(width, height);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.42;
+    renderer.toneMappingExposure = GOLD_TONE_MAPPING_EXPOSURE;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;

@@ -2,7 +2,12 @@ import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
-import type { GoldFinish } from './NecklaceViewer3D';
+import {
+  applyGoldFinish,
+  createGoldMaterial,
+  GOLD_TONE_MAPPING_EXPOSURE,
+  type GoldFinish,
+} from './goldMaterials';
 
 interface PendantViewer3DProps {
   finish?: GoldFinish;
@@ -102,57 +107,8 @@ export default function PendantViewer3D({ finish = '916' }: PendantViewer3DProps
     const accentMat = accentMatRef.current;
     if (!goldMat || !accentMat) return;
 
-    if (finish === 'matte') {
-      goldMat.color.set('#f5ae18');
-      goldMat.metalness = 0.85;
-      goldMat.roughness = 0.24;
-      goldMat.clearcoat = 0.12;
-      goldMat.envMapIntensity = 1.55;
-      goldMat.emissive.set('#7a4800');
-      goldMat.emissiveIntensity = 0.16;
-
-      accentMat.color.set('#f5ae18');
-      accentMat.metalness = 0.85;
-      accentMat.roughness = 0.24;
-      accentMat.clearcoat = 0.12;
-      accentMat.envMapIntensity = 1.55;
-      accentMat.emissive.set('#7a4800');
-      accentMat.emissiveIntensity = 0.16;
-    } else if (finish === 'two-tone') {
-      goldMat.color.set('#ffc124');
-      goldMat.metalness = 0.88;
-      goldMat.roughness = 0.1;
-      goldMat.clearcoat = 0.32;
-      goldMat.envMapIntensity = 1.75;
-      goldMat.emissive.set('#804c00');
-      goldMat.emissiveIntensity = 0.18;
-
-      accentMat.color.set('#f7f4ee');
-      accentMat.metalness = 0.94;
-      accentMat.roughness = 0.09;
-      accentMat.clearcoat = 0.32;
-      accentMat.envMapIntensity = 1.6;
-      accentMat.emissive.set('#22201c');
-      accentMat.emissiveIntensity = 0.04;
-    } else {
-      goldMat.color.set('#ffc124');
-      goldMat.metalness = 0.88;
-      goldMat.roughness = 0.1;
-      goldMat.clearcoat = 0.32;
-      goldMat.envMapIntensity = 1.75;
-      goldMat.emissive.set('#804c00');
-      goldMat.emissiveIntensity = 0.18;
-
-      accentMat.color.set('#ffc124');
-      accentMat.metalness = 0.88;
-      accentMat.roughness = 0.1;
-      accentMat.clearcoat = 0.32;
-      accentMat.envMapIntensity = 1.75;
-      accentMat.emissive.set('#804c00');
-      accentMat.emissiveIntensity = 0.18;
-    }
-    goldMat.needsUpdate = true;
-    accentMat.needsUpdate = true;
+    applyGoldFinish(goldMat, finish, false);
+    applyGoldFinish(accentMat, finish, true);
   }, [finish]);
 
   useEffect(() => {
@@ -177,7 +133,7 @@ export default function PendantViewer3D({ finish = '916' }: PendantViewer3DProps
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(width, height);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.42;
+    renderer.toneMappingExposure = GOLD_TONE_MAPPING_EXPOSURE;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -248,28 +204,10 @@ export default function PendantViewer3D({ finish = '916' }: PendantViewer3DProps
     shadowPlane.receiveShadow = true;
     scene.add(shadowPlane);
 
-    const goldMat = new THREE.MeshPhysicalMaterial({
-      color: '#ffc124',
-      metalness: 0.88,
-      roughness: finish === 'matte' ? 0.24 : 0.1,
-      clearcoat: finish === 'matte' ? 0.12 : 0.32,
-      clearcoatRoughness: 0.08,
-      envMapIntensity: finish === 'matte' ? 1.55 : 1.75,
-      emissive: new THREE.Color('#804c00'),
-      emissiveIntensity: finish === 'matte' ? 0.16 : 0.18,
-    });
+    const goldMat = createGoldMaterial(finish, false);
     goldMatRef.current = goldMat;
 
-    const accentMat = new THREE.MeshPhysicalMaterial({
-      color: finish === 'two-tone' ? '#f7f4ee' : finish === 'matte' ? '#f5ae18' : '#ffc124',
-      metalness: finish === 'two-tone' ? 0.94 : finish === 'matte' ? 0.85 : 0.88,
-      roughness: finish === 'matte' ? 0.24 : 0.09,
-      clearcoat: finish === 'matte' ? 0.12 : 0.32,
-      clearcoatRoughness: 0.08,
-      envMapIntensity: finish === 'two-tone' ? 1.6 : finish === 'matte' ? 1.55 : 1.75,
-      emissive: new THREE.Color(finish === 'two-tone' ? '#22201c' : '#804c00'),
-      emissiveIntensity: finish === 'two-tone' ? 0.04 : finish === 'matte' ? 0.16 : 0.18,
-    });
+    const accentMat = createGoldMaterial(finish, true);
     accentMatRef.current = accentMat;
 
     const pendantGroup = new THREE.Group();

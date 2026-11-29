@@ -6,6 +6,7 @@ export const business = {
   telephone: '+60199089888',
   whatsapp: '60199089888',
   email: 'hasanahgold78@gmail.com',
+  hours: '9:00 pagi – 5:00 petang (9 AM – 5 PM)',
   generalMessage: 'Hai Hasanah Gold, boleh saya tahu koleksi emas yang ada di kedai?',
   socials: {
     instagram: 'https://www.instagram.com/hasanahgold78/',

@@ -16,7 +16,7 @@ export interface CatalogueProduct {
   detail: string;
   description: string;
   design: string;
-  viewer3dId?: Jewellery['id'];
+  viewer3dId?: Jewellery['id'] | 'floral-ring' | 'anchor-necklace' | 'knot-studs' | 'heart-pendant' | 'twisted-bangle';
   collections: CatalogueCollection[];
   highlights: CatalogueHighlight[];
   badge?: string;
@@ -27,6 +27,17 @@ export const catalogueCollections: { id: CatalogueCollection; label: string }[] 
   { id: 'klasik', label: 'Klasik 916' },
   { id: 'majlis', label: 'Koleksi Majlis' },
   { id: 'hadiah', label: 'Set Hadiah' },
+];
+
+export const catalogueCategories: { id: CatalogueCategory; label: string }[] = [
+  { id: 'rings', label: 'Cincin' },
+  { id: 'bracelets', label: 'Gelang' },
+  { id: 'necklaces', label: 'Rantai' },
+  { id: 'earrings', label: 'Subang' },
+  { id: 'pendants', label: 'Loket' },
+  { id: 'bangles', label: 'Bangle' },
+  { id: 'anklets', label: 'Gelang Kaki' },
+  { id: 'accessories', label: 'Aksesori' },
 ];
 
 export const catalogueHighlights: { id: CatalogueHighlight; label: string }[] = [
@@ -175,6 +186,7 @@ export const catalogueProducts: CatalogueProduct[] = [
     detail: 'Seri kelopak halus untuk jari manis.',
     description: 'Rekaan cincin bunga dengan tatahan batu halus yang menyerlahkan kilauan emas 916 tanpa kelihatan sarat.',
     design: 'Kelopak bunga · batu permata jernih',
+    viewer3dId: 'floral-ring',
     collections: ['majlis', 'hadiah'],
     highlights: ['baharu'],
     badge: 'Baharu',
@@ -191,6 +203,7 @@ export const catalogueProducts: CatalogueProduct[] = [
     detail: 'Ringan dan kemas untuk dipakai setiap hari.',
     description: 'Pautan sauh klasik yang tahan lasak untuk pemakaian harian, sesuai digayakan terus atau dipadankan dengan loket kecil.',
     design: 'Pautan sauh · kemasan licin',
+    viewer3dId: 'anchor-necklace',
     collections: ['harian', 'klasik'],
     highlights: ['baharu'],
     badge: 'Baharu',
@@ -207,6 +220,7 @@ export const catalogueProducts: CatalogueProduct[] = [
     detail: 'Ringkas, moden dan selesa sepanjang hari.',
     description: 'Subang stud berbentuk simpul emas 916 yang kemas melekap di telinga, sesuai untuk kerja mahupun majlis.',
     design: 'Simpul geometri · kunci kemas',
+    viewer3dId: 'knot-studs',
     collections: ['harian'],
     highlights: ['baharu'],
     badge: 'Baharu',
@@ -223,6 +237,7 @@ export const catalogueProducts: CatalogueProduct[] = [
     detail: 'Simbol ingatan dengan sentuhan ukiran halus.',
     description: 'Loket berbentuk hati dengan kerawang bunga tradisional, menjadi pilihan popular untuk hadiah hari istimewa.',
     design: 'Bentuk hati · ukiran kerawang',
+    viewer3dId: 'heart-pendant',
     collections: ['hadiah', 'klasik'],
     highlights: ['baharu', 'terlaris'],
     badge: 'Baharu',
@@ -239,6 +254,7 @@ export const catalogueProducts: CatalogueProduct[] = [
     detail: 'Tekstur pintalan yang menangkap cahaya.',
     description: 'Bangle emas 916 dengan alunan pintalan kemas yang memberi dimensi mewah sama ada dipakai tunggal atau berlapis.',
     design: 'Pintal klasik · bukaan berengsel',
+    viewer3dId: 'twisted-bangle',
     collections: ['klasik', 'majlis'],
     highlights: ['baharu', 'terlaris'],
     badge: 'Baharu',

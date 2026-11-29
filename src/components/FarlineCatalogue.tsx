@@ -1,10 +1,10 @@
 import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, RotateCcw, Search, X } from 'lucide-react';
 import {
-  catalogueCollections,
+  catalogueCategories,
   catalogueHighlights,
   catalogueProducts,
-  type CatalogueCollection,
+  type CatalogueCategory,
   type CatalogueHighlight,
   type CatalogueProduct,
 } from '../data/catalogue';
@@ -20,6 +20,11 @@ const PendantViewer3D = lazy(() => import('./three/PendantViewer3D'));
 const AnkletViewer3D = lazy(() => import('./three/AnkletViewer3D'));
 const AccessoriesViewer3D = lazy(() => import('./three/AccessoriesViewer3D'));
 const EarringsViewer3D = lazy(() => import('./three/EarringsViewer3D'));
+const FloralRingViewer3D = lazy(() => import('./three/FloralRingViewer3D'));
+const AnchorNecklaceViewer3D = lazy(() => import('./three/AnchorNecklaceViewer3D'));
+const KnotStudsViewer3D = lazy(() => import('./three/KnotStudsViewer3D'));
+const HeartPendantViewer3D = lazy(() => import('./three/HeartPendantViewer3D'));
+const TwistedBangleViewer3D = lazy(() => import('./three/TwistedBangleViewer3D'));
 
 const finishes = [
   { id: '916', label: 'Emas 916', swatch: '#c99738' },
@@ -27,7 +32,7 @@ const finishes = [
   { id: 'matte', label: 'Kemasan Matte', swatch: '#b38b46' },
 ] as const;
 
-type SortOption = 'featured' | '3d-first' | 'name-asc';
+type SortOption = 'featured' | 'name-asc';
 
 function renderProductMedia(item: CatalogueProduct, finishId: (typeof finishes)[number]['id']) {
   switch (item.viewer3dId) {
@@ -79,6 +84,36 @@ function renderProductMedia(item: CatalogueProduct, finishId: (typeof finishes)[
           <EarringsViewer3D finish={finishId} />
         </Suspense>
       );
+    case 'floral-ring':
+      return (
+        <Suspense fallback={<div className="necklace-3d-loading">Memuatkan model 3D cincin permata bunga 22K...</div>}>
+          <FloralRingViewer3D finish={finishId} />
+        </Suspense>
+      );
+    case 'anchor-necklace':
+      return (
+        <Suspense fallback={<div className="necklace-3d-loading">Memuatkan model 3D rantai sauh halus 22K...</div>}>
+          <AnchorNecklaceViewer3D finish={finishId} />
+        </Suspense>
+      );
+    case 'knot-studs':
+      return (
+        <Suspense fallback={<div className="necklace-3d-loading">Memuatkan model 3D subang stud simpul 22K...</div>}>
+          <KnotStudsViewer3D finish={finishId} />
+        </Suspense>
+      );
+    case 'heart-pendant':
+      return (
+        <Suspense fallback={<div className="necklace-3d-loading">Memuatkan model 3D loket hati berukir 22K...</div>}>
+          <HeartPendantViewer3D finish={finishId} />
+        </Suspense>
+      );
+    case 'twisted-bangle':
+      return (
+        <Suspense fallback={<div className="necklace-3d-loading">Memuatkan model 3D bangle pintal klasik 22K...</div>}>
+          <TwistedBangleViewer3D finish={finishId} />
+        </Suspense>
+      );
     default:
       return <JewelleryImage key={item.id} src={item.image} alt={item.alt} priority />;
   }
@@ -86,7 +121,7 @@ function renderProductMedia(item: CatalogueProduct, finishId: (typeof finishes)[
 
 export default function FarlineCatalogue() {
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedCollections, setSelectedCollections] = useState<CatalogueCollection[]>([]);
+  const [selectedCategories, setSelectedCategories] = useState<CatalogueCategory[]>([]);
   const [selectedHighlights, setSelectedHighlights] = useState<CatalogueHighlight[]>([]);
   const [sortBy, setSortBy] = useState<SortOption>('featured');
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -99,8 +134,8 @@ export default function FarlineCatalogue() {
     const q = searchQuery.trim().toLowerCase();
     const filtered = catalogueProducts.filter((product) => {
       if (
-        selectedCollections.length > 0 &&
-        !selectedCollections.some((col) => product.collections.includes(col))
+        selectedCategories.length > 0 &&
+        !selectedCategories.includes(product.category)
       ) {
         return false;
       }
@@ -118,17 +153,14 @@ export default function FarlineCatalogue() {
     });
 
     if (sortBy === 'name-asc') return [...filtered].sort((a, b) => a.name.localeCompare(b.name));
-    if (sortBy === '3d-first') {
-      return [...filtered].sort((a, b) => Number(Boolean(b.viewer3dId)) - Number(Boolean(a.viewer3dId)));
-    }
     return filtered;
-  }, [searchQuery, selectedCollections, selectedHighlights, sortBy]);
+  }, [searchQuery, selectedCategories, selectedHighlights, sortBy]);
 
   const selectedPosition = visible.findIndex((item) => item.id === selectedId);
   const selectedItem = selectedPosition >= 0 ? visible[selectedPosition] : null;
   const activeFinish = finishes[finishIndex];
   const hasActiveFilters =
-    searchQuery.trim().length > 0 || selectedCollections.length > 0 || selectedHighlights.length > 0;
+    searchQuery.trim().length > 0 || selectedCategories.length > 0 || selectedHighlights.length > 0;
 
   useEffect(() => {
     if (!selectedItem) return;
@@ -140,9 +172,9 @@ export default function FarlineCatalogue() {
     };
   }, [selectedItem]);
 
-  const toggleCollection = (col: CatalogueCollection) => {
-    setSelectedCollections((prev) =>
-      prev.includes(col) ? prev.filter((item) => item !== col) : [...prev, col],
+  const toggleCategory = (cat: CatalogueCategory) => {
+    setSelectedCategories((prev) =>
+      prev.includes(cat) ? prev.filter((item) => item !== cat) : [...prev, cat],
     );
   };
 
@@ -154,7 +186,7 @@ export default function FarlineCatalogue() {
 
   const resetFilters = () => {
     setSearchQuery('');
-    setSelectedCollections([]);
+    setSelectedCategories([]);
     setSelectedHighlights([]);
     setSortBy('featured');
   };
@@ -212,72 +244,69 @@ export default function FarlineCatalogue() {
 
             <div className="shop-mobile-select-wrap">
               <label htmlFor="shop-mobile-collection" className="shop-filter-heading">
-                KOLEKSI
+                JENIS PRODUK
               </label>
               <select
                 id="shop-mobile-collection"
                 className="shop-select"
-                value={selectedCollections.length === 1 ? selectedCollections[0] : 'all'}
+                value={selectedCategories.length === 1 ? selectedCategories[0] : 'all'}
                 onChange={(event) => {
                   const val = event.target.value;
-                  setSelectedCollections(val === 'all' ? [] : [val as CatalogueCollection]);
+                  setSelectedCategories(val === 'all' ? [] : [val as CatalogueCategory]);
                 }}
               >
-                <option value="all">Semua Koleksi</option>
-                {catalogueCollections.map((col) => (
-                  <option key={col.id} value={col.id}>
-                    {col.label}
+                <option value="all">Semua Jenis</option>
+                {catalogueCategories.map((cat) => (
+                  <option key={cat.id} value={cat.id}>
+                    {cat.label}
                   </option>
                 ))}
               </select>
             </div>
 
             <div className="shop-filter-group shop-desktop-collections">
-              <h2 className="shop-filter-heading">KOLEKSI</h2>
-              <ul className="shop-checkbox-list">
-                {catalogueCollections.map((col) => {
-                  const checked = selectedCollections.includes(col.id);
-                  return (
-                    <li key={col.id}>
-                      <label className="shop-checkbox-row">
-                        <input
-                          type="checkbox"
-                          checked={checked}
-                          onChange={() => toggleCollection(col.id)}
-                        />
-                        <span>{col.label}</span>
-                      </label>
-                    </li>
-                  );
-                })}
-              </ul>
+              <h2 className="shop-filter-heading">JENIS PRODUK</h2>
+              <div className="shop-pill-group shop-pill-grid" role="group" aria-label="Tapis mengikut jenis produk">
+                {catalogueCategories.map((cat) => (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    className={`shop-pill${selectedCategories.includes(cat.id) ? ' is-active' : ''}`}
+                    aria-pressed={selectedCategories.includes(cat.id)}
+                    onClick={() => toggleCategory(cat.id)}
+                  >
+                    {cat.label}
+                  </button>
+                ))}
+              </div>
             </div>
 
             <div className="shop-filter-group shop-highlight-group">
-              <ul className="shop-checkbox-list shop-tag-list">
-                {catalogueHighlights.map((tag) => {
-                  const checked = selectedHighlights.includes(tag.id);
-                  return (
-                    <li key={tag.id}>
-                      <label className="shop-checkbox-row">
-                        <input
-                          type="checkbox"
-                          checked={checked}
-                          onChange={() => toggleHighlight(tag.id)}
-                        />
-                        <span>{tag.label}</span>
-                      </label>
-                    </li>
-                  );
-                })}
-              </ul>
+              <h2 className="shop-filter-heading">PILIHAN KHAS</h2>
+              <div className="shop-pill-group" role="group" aria-label="Tapis mengikut pilihan khas">
+                {catalogueHighlights.map((tag) => (
+                  <button
+                    key={tag.id}
+                    type="button"
+                    className={`shop-pill${selectedHighlights.includes(tag.id) ? ' is-active' : ''}`}
+                    aria-pressed={selectedHighlights.includes(tag.id)}
+                    onClick={() => toggleHighlight(tag.id)}
+                  >
+                    {tag.label}
+                  </button>
+                ))}
+              </div>
             </div>
 
-            {hasActiveFilters && (
-              <button type="button" className="shop-reset-btn" onClick={resetFilters}>
-                <RotateCcw size={13} aria-hidden="true" /> Set semula penapis
-              </button>
-            )}
+            <button
+              type="button"
+              className={`shop-reset-btn${hasActiveFilters ? '' : ' is-hidden'}`}
+              aria-hidden={!hasActiveFilters}
+              tabIndex={hasActiveFilters ? 0 : -1}
+              onClick={resetFilters}
+            >
+              <RotateCcw size={13} aria-hidden="true" /> Set semula penapis
+            </button>
           </aside>
 
           <div className="shop-main">
