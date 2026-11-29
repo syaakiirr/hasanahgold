@@ -8,7 +8,7 @@
 .ed-button:hover { background: var(--brand-hover); }.ed-text-link { display: inline-flex; align-items: center; gap: 16px; padding-block: 12px; min-height: 44px; font-size: 12px; border-bottom: 1px solid #ac9a80; }.ed-text-link:hover { color: var(--brand); border-color: var(--brand); }
 .ed-hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 60px; align-items: center; padding-top: 54px; padding-bottom: 84px; }
 .ed-hero-copy { padding-bottom: 20px; }.ed-hero-copy > .ed-overline { display: flex; align-items: center; gap: 12px; }
-.ed-hero h1 { font-family: var(--font-display); font-weight: 500; font-size: clamp(46px,4.9vw,74px); line-height: 1.06; letter-spacing: -.015em; margin: 28px 0; white-space: nowrap; }
+.ed-hero h1 { font-family: var(--font-display); font-weight: 500; font-size: clamp(42px,4.6vw,68px); line-height: 1.08; letter-spacing: -.02em; margin: 28px 0; }
 .ed-hero-description { max-width: 355px; color: var(--ed-muted); font-size: 15px; line-height: 1.85; }
 .ed-hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 28px; margin-top: 30px; }.ed-hero-actions .ed-text-link { border: 0; }
 .ed-hero-art { position: relative; padding-right: 45px; padding-bottom: 36px; min-width: 0; }

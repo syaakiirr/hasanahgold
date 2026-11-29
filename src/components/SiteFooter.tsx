@@ -75,7 +75,7 @@ export default function SiteFooter() {
         <div className="footer-bottom">
           <p className="footer-copy">© {new Date().getFullYear()} {business.name}. Hak cipta terpelihara.</p>
           <p className="footer-credit">Developed by @syaakiirr</p>
-          <button className="footer-top-link" type="button" onClick={toTop}>Back to top</button>
+          <button className="footer-top-link" type="button" onClick={toTop}>Kembali ke atas</button>
         </div>
       </div>
     </footer>

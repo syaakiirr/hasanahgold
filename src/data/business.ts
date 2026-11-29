@@ -16,9 +16,9 @@ export const business = {
 
 export function whatsappUrl(subject?: string, code?: string) {
   const message = code
-    ? `Assalam Hasanah Gold, saya nak bertanya tentang produk ${code}${subject ? ` (${subject})` : ''}. Boleh kongsikan maklumat lanjut?`
+    ? `Assalam Hasanah Gold, saya nak bertanya tentang produk ${code}${subject ? ` (${subject})` : ''}. Boleh kongsikan gambar sebenar, berat, ketulenan, ketersediaan stok dan harga terkini?`
     : subject
-      ? `Hai Hasanah Gold, saya berminat dengan ${subject} selepas melihat gambar inspirasi di laman web. Boleh kongsikan gambar dan maklumat koleksi yang ada di kedai?`
+      ? `Hai Hasanah Gold, saya berminat dengan ${subject} selepas melihat gambar inspirasi di laman web. Boleh kongsikan gambar dan maklumat koleksi serta harga terkini di kedai?`
       : business.generalMessage;
   return `https://wa.me/${business.whatsapp}?text=${encodeURIComponent(message)}`;
 }
