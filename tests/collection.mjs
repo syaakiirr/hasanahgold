@@ -51,7 +51,7 @@ try {
  const noJs=await browser.newPage();await noJs.setJavaScriptEnabled(false);await noJs.goto(`${base}/koleksi/`,{waitUntil:'networkidle0'});
  assert.equal(await noJs.$$eval('.collection-noscript a',els=>els.length),8);
  assert.ok(await noJs.$eval('.cf-card:nth-child(2)',el=>getComputedStyle(el).opacity==='1'));
- assert.ok(readFileSync('dist/koleksi/index.html','utf8').includes('Emas untuk'));
+ assert.ok(readFileSync('dist/koleksi/index.html','utf8').includes('Koleksi Hasanah Gold'));
  assert.deepEqual(errors,[]);
  console.log('PASS: 8 generated images; 320/390/768/1440 layouts; all enquiry links; selection; looping; keyboard bursts; side-card click; drag; touch swipe; hash navigation; reduced motion; image failure; no-JS.');
 } finally {await browser.close();}

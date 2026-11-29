@@ -43,7 +43,7 @@ address { font-style: normal; } button { color: inherit; } :focus-visible { outl
 .contact-copy { padding: clamp(36px, 5vw, 72px); align-self: center; display: flex; flex-direction: column; align-items: flex-start; }
 .contact-copy .eyebrow { color: #746a5d; letter-spacing: .16em; }
 .contact-copy h2 { font-size: clamp(32px, 3.4vw, 48px); line-height: 1.08; margin-top: 18px; color: #34291f; }
-.contact-copy h2 em { font-style: italic; color: var(--brand); }
+.contact-copy h2 em { font-style: normal; font-weight: 600; color: var(--brand); }
 .contact-copy > p:not(.eyebrow) { max-width: 430px; color: #746a5d; margin-block: 22px 28px; font-size: 14.5px; line-height: 1.85; }
 .contact-meta { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 24px; padding-block: 20px; margin-bottom: 28px; border-top: 1px solid #e4dccf; border-bottom: 1px solid #e4dccf; }
 .contact-meta span { display: block; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: #8c7f70; margin-bottom: 6px; }

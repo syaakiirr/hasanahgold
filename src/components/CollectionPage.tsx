@@ -19,7 +19,7 @@ export default function CollectionPage() {
   return <div className="collection-page">
     <header className="collection-heading container">
       <div className="collection-topline"><a href="/"><ArrowLeft size={14} /> Utama</a><span>HASANAH GOLD / KOLEKSI</span><span>08 PILIHAN</span></div>
-      <h1><span data-text-reveal>Emas untuk <em>setiap cerita.</em></span></h1>
+      <h1 className="sr-only">Koleksi Hasanah Gold</h1>
     </header>
     <section className="collection-gallery" aria-label="Pilihan barang kemas" data-reveal>
       <CoverflowCarousel slides={slides} onSelect={setSelected} cardWidth="clamp(240px, 29vw, 400px)" rotate={44} depth={0.6} gap={0.08} fade={0.12} showCaption showPagination showNavigation label="Lapan koleksi emas" />
