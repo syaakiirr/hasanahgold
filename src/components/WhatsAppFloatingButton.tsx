@@ -1,9 +1,13 @@
 import { MessageCircle } from 'lucide-react';
 import WhatsAppLink from './WhatsAppLink';
+import { useLanguage } from '../contexts/LanguageContext';
 
 export default function WhatsAppFloatingButton() {
-  return <WhatsAppLink className="floating-whatsapp" aria-label="Hubungi Hasanah Gold melalui WhatsApp">
-    <MessageCircle size={22} aria-hidden="true" />
-    <span>WhatsApp</span>
-  </WhatsAppLink>;
+  const { tr } = useLanguage();
+  return (
+    <WhatsAppLink className="floating-whatsapp" aria-label={tr('Hubungi Hasanah Gold melalui WhatsApp', 'Contact Hasanah Gold on WhatsApp')}>
+      <MessageCircle size={22} aria-hidden="true" />
+      <span>WhatsApp</span>
+    </WhatsAppLink>
+  );
 }

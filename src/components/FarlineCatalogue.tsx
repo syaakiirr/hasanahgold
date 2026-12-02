@@ -8,6 +8,7 @@ import {
   type CatalogueHighlight,
   type CatalogueProduct,
 } from '../data/catalogue';
+import { useLanguage } from '../contexts/LanguageContext';
 import JewelleryImage from './JewelleryImage';
 import WhatsAppLink from './WhatsAppLink';
 import '../styles/farline-catalogue.css';
@@ -27,90 +28,94 @@ const HeartPendantViewer3D = lazy(() => import('./three/HeartPendantViewer3D'));
 const TwistedBangleViewer3D = lazy(() => import('./three/TwistedBangleViewer3D'));
 
 const finishes = [
-  { id: '916', label: 'Emas 916', swatch: '#c99738' },
-  { id: 'two-tone', label: 'Dua Tona', swatch: 'linear-gradient(135deg, #c99738 50%, #e6dfd5 50%)' },
-  { id: 'matte', label: 'Kemasan Matte', swatch: '#b38b46' },
+  { id: '916', label: 'Emas 916', labelEn: '916 Gold', swatch: '#c99738' },
+  { id: 'two-tone', label: 'Dua Tona', labelEn: 'Two-Tone', swatch: 'linear-gradient(135deg, #c99738 50%, #e6dfd5 50%)' },
+  { id: 'matte', label: 'Kemasan Matte', labelEn: 'Matte Finish', swatch: '#b38b46' },
 ] as const;
 
 type SortOption = 'featured' | 'name-asc';
 
-function renderProductMedia(item: CatalogueProduct, finishId: (typeof finishes)[number]['id']) {
+function renderProductMedia(
+  item: CatalogueProduct,
+  finishId: (typeof finishes)[number]['id'],
+  loadingText: string,
+) {
   switch (item.viewer3dId) {
     case 'necklaces':
       return (
-        <Suspense fallback={<div className="necklace-3d-loading">Memuatkan model 3D emas 22K...</div>}>
+        <Suspense fallback={<div className="necklace-3d-loading">{loadingText}</div>}>
           <NecklaceViewer3D finish={finishId} />
         </Suspense>
       );
     case 'rings':
       return (
-        <Suspense fallback={<div className="necklace-3d-loading">Memuatkan model 3D cincin emas 22K...</div>}>
+        <Suspense fallback={<div className="necklace-3d-loading">{loadingText}</div>}>
           <RingViewer3D finish={finishId} />
         </Suspense>
       );
     case 'bracelets':
       return (
-        <Suspense fallback={<div className="necklace-3d-loading">Memuatkan model 3D gelang emas 22K...</div>}>
+        <Suspense fallback={<div className="necklace-3d-loading">{loadingText}</div>}>
           <BraceletViewer3D finish={finishId} />
         </Suspense>
       );
     case 'bangles':
       return (
-        <Suspense fallback={<div className="necklace-3d-loading">Memuatkan model 3D bangle emas 22K...</div>}>
+        <Suspense fallback={<div className="necklace-3d-loading">{loadingText}</div>}>
           <BangleViewer3D finish={finishId} />
         </Suspense>
       );
     case 'pendants':
       return (
-        <Suspense fallback={<div className="necklace-3d-loading">Memuatkan model 3D loket emas 22K...</div>}>
+        <Suspense fallback={<div className="necklace-3d-loading">{loadingText}</div>}>
           <PendantViewer3D finish={finishId} />
         </Suspense>
       );
     case 'anklets':
       return (
-        <Suspense fallback={<div className="necklace-3d-loading">Memuatkan model 3D gelang kaki emas 22K...</div>}>
+        <Suspense fallback={<div className="necklace-3d-loading">{loadingText}</div>}>
           <AnkletViewer3D finish={finishId} />
         </Suspense>
       );
     case 'accessories':
       return (
-        <Suspense fallback={<div className="necklace-3d-loading">Memuatkan koleksi 3D aksesori emas 22K...</div>}>
+        <Suspense fallback={<div className="necklace-3d-loading">{loadingText}</div>}>
           <AccessoriesViewer3D finish={finishId} />
         </Suspense>
       );
     case 'earrings':
       return (
-        <Suspense fallback={<div className="necklace-3d-loading">Memuatkan model 3D subang emas 22K...</div>}>
+        <Suspense fallback={<div className="necklace-3d-loading">{loadingText}</div>}>
           <EarringsViewer3D finish={finishId} />
         </Suspense>
       );
     case 'floral-ring':
       return (
-        <Suspense fallback={<div className="necklace-3d-loading">Memuatkan model 3D cincin permata bunga 22K...</div>}>
+        <Suspense fallback={<div className="necklace-3d-loading">{loadingText}</div>}>
           <FloralRingViewer3D finish={finishId} />
         </Suspense>
       );
     case 'anchor-necklace':
       return (
-        <Suspense fallback={<div className="necklace-3d-loading">Memuatkan model 3D rantai sauh halus 22K...</div>}>
+        <Suspense fallback={<div className="necklace-3d-loading">{loadingText}</div>}>
           <AnchorNecklaceViewer3D finish={finishId} />
         </Suspense>
       );
     case 'knot-studs':
       return (
-        <Suspense fallback={<div className="necklace-3d-loading">Memuatkan model 3D subang stud simpul 22K...</div>}>
+        <Suspense fallback={<div className="necklace-3d-loading">{loadingText}</div>}>
           <KnotStudsViewer3D finish={finishId} />
         </Suspense>
       );
     case 'heart-pendant':
       return (
-        <Suspense fallback={<div className="necklace-3d-loading">Memuatkan model 3D loket hati berukir 22K...</div>}>
+        <Suspense fallback={<div className="necklace-3d-loading">{loadingText}</div>}>
           <HeartPendantViewer3D finish={finishId} />
         </Suspense>
       );
     case 'twisted-bangle':
       return (
-        <Suspense fallback={<div className="necklace-3d-loading">Memuatkan model 3D bangle pintal klasik 22K...</div>}>
+        <Suspense fallback={<div className="necklace-3d-loading">{loadingText}</div>}>
           <TwistedBangleViewer3D finish={finishId} />
         </Suspense>
       );
@@ -120,6 +125,7 @@ function renderProductMedia(item: CatalogueProduct, finishId: (typeof finishes)[
 }
 
 export default function FarlineCatalogue() {
+  const { lang, tr } = useLanguage();
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategories, setSelectedCategories] = useState<CatalogueCategory[]>([]);
   const [selectedHighlights, setSelectedHighlights] = useState<CatalogueHighlight[]>([]);
@@ -133,28 +139,24 @@ export default function FarlineCatalogue() {
   const visible = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     const filtered = catalogueProducts.filter((product) => {
-      if (
-        selectedCategories.length > 0 &&
-        !selectedCategories.includes(product.category)
-      ) {
+      if (selectedCategories.length > 0 && !selectedCategories.includes(product.category)) {
         return false;
       }
-      if (
-        selectedHighlights.length > 0 &&
-        !selectedHighlights.some((tag) => product.highlights.includes(tag))
-      ) {
+      if (selectedHighlights.length > 0 && !selectedHighlights.some((tag) => product.highlights.includes(tag))) {
         return false;
       }
       if (q) {
-        const hay = `${product.name} ${product.english} ${product.code} ${product.categoryLabel} ${product.design}`.toLowerCase();
+        const hay = `${product.name} ${product.nameEn} ${product.english} ${product.code} ${product.categoryLabel} ${product.categoryLabelEn} ${product.design} ${product.designEn}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
     });
 
-    if (sortBy === 'name-asc') return [...filtered].sort((a, b) => a.name.localeCompare(b.name));
+    if (sortBy === 'name-asc') {
+      return [...filtered].sort((a, b) => (lang === 'en' ? a.nameEn.localeCompare(b.nameEn) : a.name.localeCompare(b.name)));
+    }
     return filtered;
-  }, [searchQuery, selectedCategories, selectedHighlights, sortBy]);
+  }, [searchQuery, selectedCategories, selectedHighlights, sortBy, lang]);
 
   const selectedPosition = visible.findIndex((item) => item.id === selectedId);
   const selectedItem = selectedPosition >= 0 ? visible[selectedPosition] : null;
@@ -204,21 +206,27 @@ export default function FarlineCatalogue() {
 
   const close = () => dialog.current?.close();
 
+  const selectedName = selectedItem ? (lang === 'en' ? selectedItem.nameEn : selectedItem.name) : '';
+  const selectedDesc = selectedItem ? (lang === 'en' ? selectedItem.descriptionEn : selectedItem.description) : '';
+  const selectedDesign = selectedItem ? (lang === 'en' ? selectedItem.designEn : selectedItem.design) : '';
+  const selectedDetail = selectedItem ? (lang === 'en' ? selectedItem.detailEn : selectedItem.detail) : '';
+  const activeFinishLabel = lang === 'en' ? activeFinish.labelEn : activeFinish.label;
+
   return (
     <section className="shop-catalogue" aria-labelledby="catalogue-title">
       <div className="container shop-shell">
         <div className="shop-layout">
           <header className="shop-intro" data-reveal>
             <h1 id="catalogue-title">
-              <span data-text-reveal>Katalog Kami</span>
+              <span data-text-reveal>{tr('Katalog Kami', 'Our Catalogue')}</span>
             </h1>
-            <p className="shop-subtitle">Koleksi emas 916 pilihan khas untuk anda.</p>
+            <p className="shop-subtitle">{tr('Koleksi emas 916 pilihan khas untuk anda.', 'Curated 916 gold pieces crafted for you.')}</p>
           </header>
 
-          <aside className="shop-sidebar" aria-label="Penapis katalog">
+          <aside className="shop-sidebar" aria-label={tr('Penapis katalog', 'Catalogue filters')}>
             <div className="shop-filter-group">
               <label htmlFor="shop-search-input" className="shop-filter-heading">
-                CARI REKAAN
+                {tr('CARI REKAAN', 'SEARCH DESIGNS')}
               </label>
               <div className="shop-search-box">
                 <Search size={14} className="shop-search-icon" aria-hidden="true" />
@@ -227,13 +235,13 @@ export default function FarlineCatalogue() {
                   type="search"
                   value={searchQuery}
                   onChange={(event) => setSearchQuery(event.target.value)}
-                  placeholder="Cari rekaan..."
+                  placeholder={tr('Cari rekaan...', 'Search designs...')}
                 />
                 {searchQuery && (
                   <button
                     type="button"
                     className="shop-search-clear"
-                    aria-label="Kosongkan carian"
+                    aria-label={tr('Kosongkan carian', 'Clear search')}
                     onClick={() => setSearchQuery('')}
                   >
                     <X size={14} aria-hidden="true" />
@@ -244,7 +252,7 @@ export default function FarlineCatalogue() {
 
             <div className="shop-mobile-select-wrap">
               <label htmlFor="shop-mobile-collection" className="shop-filter-heading">
-                JENIS PRODUK
+                {tr('JENIS PRODUK', 'PRODUCT TYPE')}
               </label>
               <select
                 id="shop-mobile-collection"
@@ -255,18 +263,18 @@ export default function FarlineCatalogue() {
                   setSelectedCategories(val === 'all' ? [] : [val as CatalogueCategory]);
                 }}
               >
-                <option value="all">Semua Jenis</option>
+                <option value="all">{tr('Semua Jenis', 'All Types')}</option>
                 {catalogueCategories.map((cat) => (
                   <option key={cat.id} value={cat.id}>
-                    {cat.label}
+                    {lang === 'en' ? cat.labelEn : cat.label}
                   </option>
                 ))}
               </select>
             </div>
 
             <div className="shop-filter-group shop-desktop-collections">
-              <h2 className="shop-filter-heading">JENIS PRODUK</h2>
-              <div className="shop-pill-group shop-pill-grid" role="group" aria-label="Tapis mengikut jenis produk">
+              <h2 className="shop-filter-heading">{tr('JENIS PRODUK', 'PRODUCT TYPE')}</h2>
+              <div className="shop-pill-group shop-pill-grid" role="group" aria-label={tr('Tapis mengikut jenis produk', 'Filter by product type')}>
                 {catalogueCategories.map((cat) => (
                   <button
                     key={cat.id}
@@ -275,15 +283,15 @@ export default function FarlineCatalogue() {
                     aria-pressed={selectedCategories.includes(cat.id)}
                     onClick={() => toggleCategory(cat.id)}
                   >
-                    {cat.label}
+                    {lang === 'en' ? cat.labelEn : cat.label}
                   </button>
                 ))}
               </div>
             </div>
 
             <div className="shop-filter-group shop-highlight-group">
-              <h2 className="shop-filter-heading">PILIHAN KHAS</h2>
-              <div className="shop-pill-group" role="group" aria-label="Tapis mengikut pilihan khas">
+              <h2 className="shop-filter-heading">{tr('PILIHAN KHAS', 'HIGHLIGHTS')}</h2>
+              <div className="shop-pill-group" role="group" aria-label={tr('Tapis mengikut pilihan khas', 'Filter by highlight')}>
                 {catalogueHighlights.map((tag) => (
                   <button
                     key={tag.id}
@@ -292,7 +300,7 @@ export default function FarlineCatalogue() {
                     aria-pressed={selectedHighlights.includes(tag.id)}
                     onClick={() => toggleHighlight(tag.id)}
                   >
-                    {tag.label}
+                    {lang === 'en' ? tag.labelEn : tag.label}
                   </button>
                 ))}
               </div>
@@ -305,47 +313,51 @@ export default function FarlineCatalogue() {
               tabIndex={hasActiveFilters ? 0 : -1}
               onClick={resetFilters}
             >
-              <RotateCcw size={13} aria-hidden="true" /> Set semula penapis
+              <RotateCcw size={13} aria-hidden="true" /> {tr('Set semula penapis', 'Reset filters')}
             </button>
           </aside>
 
           <div className="shop-main">
             {visible.length > 0 ? (
               <div className="shop-grid">
-                {visible.map((product, index) => (
-                  <article className="shop-card" key={product.id}>
-                    <button
-                      type="button"
-                      className="shop-card-btn"
-                      aria-haspopup="dialog"
-                      aria-label={`Lihat perincian ${product.name}`}
-                      onClick={(event) => open(product.id, event.currentTarget)}
-                    >
-                      <div className="shop-card-media">
-                        <JewelleryImage
-                          src={product.image}
-                          alt={product.alt}
-                          priority={index < 3}
-                        />
-                        {product.badge && (
-                          <span className="shop-card-badge">
-                            {product.badge}
-                          </span>
-                        )}
-                      </div>
-                      <div className="shop-card-meta">
-                        <h3>{product.name}</h3>
-                      </div>
-                    </button>
-                  </article>
-                ))}
+                {visible.map((product, index) => {
+                  const pName = lang === 'en' ? product.nameEn : product.name;
+                  const pBadge = lang === 'en' ? product.badgeEn : product.badge;
+                  return (
+                    <article className="shop-card" key={product.id}>
+                      <button
+                        type="button"
+                        className="shop-card-btn"
+                        aria-haspopup="dialog"
+                        aria-label={tr(`Lihat perincian ${pName}`, `View details for ${pName}`)}
+                        onClick={(event) => open(product.id, event.currentTarget)}
+                      >
+                        <div className="shop-card-media">
+                          <JewelleryImage
+                            src={product.image}
+                            alt={product.alt}
+                            priority={index < 3}
+                          />
+                          {pBadge && (
+                            <span className="shop-card-badge">
+                              {pBadge}
+                            </span>
+                          )}
+                        </div>
+                        <div className="shop-card-meta">
+                          <h3>{pName}</h3>
+                        </div>
+                      </button>
+                    </article>
+                  );
+                })}
               </div>
             ) : (
               <div className="shop-empty">
-                <h2>Tiada rekaan sepadan</h2>
-                <p>Cuba tukar kata kunci atau kosongkan penapis untuk melihat semua rekaan.</p>
+                <h2>{tr('Tiada rekaan sepadan', 'No matching designs')}</h2>
+                <p>{tr('Cuba tukar kata kunci atau kosongkan penapis untuk melihat semua rekaan.', 'Try another keyword or clear your filters to view all designs.')}</p>
                 <button type="button" className="button" onClick={resetFilters}>
-                  Tunjuk semua rekaan
+                  {tr('Tunjuk semua rekaan', 'Show all designs')}
                 </button>
               </div>
             )}
@@ -379,19 +391,23 @@ export default function FarlineCatalogue() {
                 <button
                   className="farline-pdp-nav farline-pdp-prev"
                   type="button"
-                  aria-label="Produk sebelumnya"
+                  aria-label={tr('Produk sebelumnya', 'Previous product')}
                   disabled={visible.length < 2}
                   onClick={() => move(-1)}
                 >
                   <ArrowLeft size={16} aria-hidden="true" />
                 </button>
                 <div className="farline-pdp-photo">
-                  {renderProductMedia(selectedItem, activeFinish.id)}
+                  {renderProductMedia(
+                    selectedItem,
+                    activeFinish.id,
+                    tr('Memuatkan model 3D emas 22K...', 'Loading 22K gold 3D model...'),
+                  )}
                 </div>
                 <button
                   className="farline-pdp-nav farline-pdp-next"
                   type="button"
-                  aria-label="Produk seterusnya"
+                  aria-label={tr('Produk seterusnya', 'Next product')}
                   disabled={visible.length < 2}
                   onClick={() => move(1)}
                 >
@@ -411,49 +427,52 @@ export default function FarlineCatalogue() {
                   ))}
                 </div>
               </div>
-              <div className="farline-pdp-thumbs" aria-label="Pilih rekaan lain">
-                {visible.map((product) => (
-                  <button
-                    key={product.id}
-                    type="button"
-                    className={product.id === selectedItem.id ? 'is-active' : undefined}
-                    aria-label={product.name}
-                    aria-pressed={product.id === selectedItem.id}
-                    onClick={() => setSelectedId(product.id)}
-                  >
-                    <JewelleryImage src={product.image} alt={product.alt} />
-                  </button>
-                ))}
+              <div className="farline-pdp-thumbs" aria-label={tr('Pilih rekaan lain', 'Choose another design')}>
+                {visible.map((product) => {
+                  const thumbName = lang === 'en' ? product.nameEn : product.name;
+                  return (
+                    <button
+                      key={product.id}
+                      type="button"
+                      className={product.id === selectedItem.id ? 'is-active' : undefined}
+                      aria-label={thumbName}
+                      aria-pressed={product.id === selectedItem.id}
+                      onClick={() => setSelectedId(product.id)}
+                    >
+                      <JewelleryImage src={product.image} alt={product.alt} />
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
             <div className="farline-pdp-info">
               <div className="farline-pdp-topbar">
                 <p className="farline-pdp-crumb">
-                  KOLEKSI / {selectedItem.english.toUpperCase()} / {selectedItem.code}
+                  {tr('KOLEKSI', 'COLLECTION')} / {selectedItem.english.toUpperCase()} / {selectedItem.code}
                 </p>
-                <button className="farline-close" type="button" aria-label="Tutup paparan" autoFocus onClick={close}>
+                <button className="farline-close" type="button" aria-label={tr('Tutup paparan', 'Close preview')} autoFocus onClick={close}>
                   <X size={19} aria-hidden="true" />
                 </button>
               </div>
-              <h2 id="farline-detail-title">{selectedItem.name}</h2>
+              <h2 id="farline-detail-title">{selectedName}</h2>
               <p className="farline-pdp-status">
-                <strong>{selectedItem.code}</strong> · <strong>Emas 916</strong>{' '}
-                <span>STOK DI KEDAI · TANYA BERAT &amp; HARGA</span>
+                <strong>{selectedItem.code}</strong> · <strong>{tr('Emas 916', '916 Gold')}</strong>{' '}
+                <span>{tr('STOK DI KEDAI · TANYA BERAT & HARGA', 'IN STORE · CHECK WEIGHT & PRICE')}</span>
               </p>
-              <p className="farline-pdp-desc">{selectedItem.description}</p>
+              <p className="farline-pdp-desc">{selectedDesc}</p>
 
               {selectedItem.viewer3dId && (
                 <div className="farline-pdp-option">
                   <span className="farline-pdp-label">
-                    KEMASAN — <strong>{activeFinish.label.toUpperCase()}</strong>
+                    {tr('KEMASAN', 'FINISH')} — <strong>{activeFinishLabel.toUpperCase()}</strong>
                   </span>
-                  <div className="farline-pdp-swatches" role="group" aria-label="Pilih kemasan">
+                  <div className="farline-pdp-swatches" role="group" aria-label={tr('Pilih kemasan', 'Choose finish')}>
                     {finishes.map((finish, index) => (
                       <button
                         key={finish.id}
                         type="button"
-                        aria-label={finish.label}
+                        aria-label={lang === 'en' ? finish.labelEn : finish.label}
                         aria-pressed={finishIndex === index}
                         onClick={() => setFinishIndex(index)}
                       >
@@ -468,38 +487,38 @@ export default function FarlineCatalogue() {
                 <WhatsAppLink
                   className="farline-pdp-primary"
                   code={selectedItem.code}
-                  subject={
-                    selectedItem.viewer3dId
-                      ? `${selectedItem.name}, ${activeFinish.label}`
-                      : selectedItem.name
-                  }
+                  subject={selectedItem.viewer3dId ? `${selectedName}, ${activeFinishLabel}` : selectedName}
                 >
-                  Tanya stok &amp; harga ({selectedItem.code})
+                  {tr(`Tanya stok & harga (${selectedItem.code})`, `Check stock & price (${selectedItem.code})`)}
                 </WhatsAppLink>
                 <a className="farline-pdp-secondary" href={`/koleksi/#${selectedItem.category}`}>
-                  Lihat di halaman Koleksi
+                  {tr('Lihat di halaman Koleksi', 'View on Collections page')}
                 </a>
               </div>
-              <p className="farline-pdp-trust">SEMAK BERAT &amp; HARGA · CUBA DI KEDAI · PANJI CURVE</p>
+              <p className="farline-pdp-trust">
+                {tr('SEMAK BERAT & HARGA · CUBA DI KEDAI · PANJI CURVE', 'CHECK WEIGHT & PRICE · TRY IN STORE · PANJI CURVE')}
+              </p>
               <dl className="farline-pdp-specs">
                 <div>
-                  <dt>KOD RUJUKAN</dt>
-                  <dd>{selectedItem.code} — sebut kod ini semasa bertanya di WhatsApp.</dd>
+                  <dt>{tr('KOD RUJUKAN', 'REFERENCE CODE')}</dt>
+                  <dd>
+                    {selectedItem.code} — {tr('sebut kod ini semasa bertanya di WhatsApp.', 'quote this code when messaging us on WhatsApp.')}
+                  </dd>
                 </div>
                 <div>
-                  <dt>KETULENAN</dt>
-                  <dd>Emas 916 (22K), disahkan di kaunter.</dd>
+                  <dt>{tr('KETULENAN', 'PURITY')}</dt>
+                  <dd>{tr('Emas 916 (22K), disahkan di kaunter.', '916 Gold (22K), verified at our counter.')}</dd>
                 </div>
                 <div>
-                  <dt>REKAAN</dt>
-                  <dd>{selectedItem.design}</dd>
+                  <dt>{tr('REKAAN', 'DESIGN')}</dt>
+                  <dd>{selectedDesign}</dd>
                 </div>
                 <div>
-                  <dt>PEMAKAIAN</dt>
-                  <dd>{selectedItem.detail}</dd>
+                  <dt>{tr('PEMAKAIAN', 'WEARABILITY')}</dt>
+                  <dd>{selectedDetail}</dd>
                 </div>
                 <div>
-                  <dt>BUTIK</dt>
+                  <dt>{tr('BUTIK', 'BOUTIQUE')}</dt>
                   <dd>Lot 11-A &amp; 12-A, Panji Curve, Kuala Terengganu.</dd>
                 </div>
               </dl>

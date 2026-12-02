@@ -9,6 +9,7 @@ import './styles/tokens.css';
 import './styles/globals.css';
 import './styles/motion.css';
 import './styles/visual-components.css';
+import './styles/pink-theme.css';
 
 const root = document.getElementById('root')!;
 document.documentElement.classList.add('js');

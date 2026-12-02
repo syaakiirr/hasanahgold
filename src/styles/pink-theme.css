@@ -1,0 +1,517 @@
+/* ─── Top Navbar Language & Theme Switcher ─────────────────────────────── */
+.lang-switcher {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 999px;
+  gap: 2px;
+}
+
+.lang-btn {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  padding: 5px 11px;
+  min-height: 28px;
+  border-radius: 999px;
+  transition: background 180ms ease, color 180ms ease, box-shadow 180ms ease;
+}
+
+.lang-btn:hover {
+  color: var(--ink);
+}
+
+.lang-btn.is-active {
+  background: var(--brand);
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(225, 65, 89, 0.28);
+}
+
+/* ─── Logo Pink + Warm Cream Combo (Active when ENG is selected) ─────────── */
+:root[data-lang-theme="en"] {
+  --logo-pink: #f46370;
+  --logo-pink-bright: #f86377;
+  --logo-pink-deep: #e14159;
+  --logo-pink-soft: #fe939d;
+  --cream: #fff8f2;
+  --cream-2: #f7ecdf;
+  --cream-card: #fffaf5;
+  --espresso: #3b1920;
+
+  --paper: var(--cream);
+  --surface: var(--cream-2);
+  --blush: #fe939d;
+  --ink: var(--espresso);
+  --muted: #75454e;
+  --brand: #c8324a;
+  --brand-hover: #a6243a;
+  --accent: var(--logo-pink);
+  --gold: #c9972c;
+  --metal-text: #8f6415;
+  --border: #edd0c5;
+  --on-brand: #fff8f2;
+  --nav-shadow: rgba(225, 65, 89, 0.14);
+}
+
+:root[data-lang-theme="en"] body {
+  background: var(--cream);
+  color: var(--espresso);
+}
+
+/* Header: Warm Cream + Logo Pink bottom border + Gold & Pink accents */
+:root[data-lang-theme="en"] .site-header {
+  background: rgba(255, 248, 242, 0.95);
+  border-bottom: 2px solid var(--logo-pink);
+  color: var(--espresso);
+}
+
+:root[data-lang-theme="en"] .brand img {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px rgba(244, 99, 112, 0.28), 0 4px 12px rgba(225, 65, 89, 0.18);
+}
+
+:root[data-lang-theme="en"] .brand-wordmark strong {
+  color: var(--espresso);
+}
+
+:root[data-lang-theme="en"] .brand-wordmark small {
+  color: var(--metal-text);
+}
+
+:root[data-lang-theme="en"] .main-nav a,
+:root[data-lang-theme="en"] .search-toggle,
+:root[data-lang-theme="en"] .menu-toggle {
+  color: var(--espresso);
+}
+
+:root[data-lang-theme="en"] .main-nav a:hover,
+:root[data-lang-theme="en"] .search-toggle:hover,
+:root[data-lang-theme="en"] .menu-toggle:hover {
+  color: var(--logo-pink-deep);
+}
+
+:root[data-lang-theme="en"] .lang-switcher {
+  background: var(--cream-2);
+  border-color: #ebc2bb;
+}
+
+:root[data-lang-theme="en"] .lang-btn {
+  color: var(--muted);
+}
+
+:root[data-lang-theme="en"] .lang-btn:hover {
+  color: var(--espresso);
+}
+
+:root[data-lang-theme="en"] .lang-btn.is-active {
+  background: var(--logo-pink-deep);
+  color: #ffffff;
+  box-shadow: 0 2px 10px rgba(225, 65, 89, 0.34);
+}
+
+/* Editorial Home base (Warm Cream) */
+:root[data-lang-theme="en"] .editorial-home {
+  --ed-paper: var(--cream);
+  --ed-ink: var(--espresso);
+  --ed-muted: #75454e;
+  --ed-rule: #edd0c5;
+}
+
+/* Hero Section: Full Vibrant Logo Pink Gradient + Warm Cream CTA & Polaroid */
+:root[data-lang-theme="en"] .editorial-home:has(.ed-hero) {
+  background: linear-gradient(135deg, #fe939d 0%, #f86377 45%, #f46370 76%, #e14159 100%);
+  color: var(--espresso);
+}
+
+:root[data-lang-theme="en"] .ed-hero .ed-overline,
+:root[data-lang-theme="en"] .ed-hero h1,
+:root[data-lang-theme="en"] .ed-hero-description,
+:root[data-lang-theme="en"] .ed-art-caption {
+  color: var(--espresso);
+}
+
+:root[data-lang-theme="en"] .ed-hero-description {
+  opacity: 0.9;
+}
+
+:root[data-lang-theme="en"] .ed-hero .ed-button {
+  background: var(--cream);
+  border-color: var(--cream);
+  color: var(--espresso);
+  font-weight: 600;
+  box-shadow: 0 8px 22px rgba(59, 25, 32, 0.14);
+}
+
+:root[data-lang-theme="en"] .ed-hero .ed-button:hover {
+  background: var(--cream-2);
+  border-color: var(--espresso);
+  color: var(--espresso);
+}
+
+:root[data-lang-theme="en"] .ed-hero .ed-text-link {
+  color: var(--espresso);
+  border-bottom-color: var(--espresso);
+  font-weight: 600;
+}
+
+:root[data-lang-theme="en"] .ed-hero .ed-text-link:hover {
+  color: var(--cream);
+  border-bottom-color: var(--cream);
+}
+
+:root[data-lang-theme="en"] .ed-hero-inset {
+  background: var(--cream-card);
+  border: 1px solid #f2cbc4;
+  color: var(--espresso);
+  box-shadow: 0 16px 36px rgba(59, 25, 32, 0.18);
+}
+
+/* Products Section: Warm Cream + Logo Pink accents */
+:root[data-lang-theme="en"] .products-section {
+  background: var(--cream);
+  color: var(--espresso);
+}
+
+:root[data-lang-theme="en"] .product-quick-view {
+  background: var(--cream-card);
+  color: var(--espresso);
+  border: 1px solid #edd0c5;
+}
+
+:root[data-lang-theme="en"] .carousel-controls button {
+  background: var(--cream-card);
+  border-color: #e6bfb5;
+  color: var(--espresso);
+}
+
+:root[data-lang-theme="en"] .carousel-controls button:hover:not(:disabled) {
+  background: var(--logo-pink-deep);
+  border-color: var(--logo-pink-deep);
+  color: #ffffff;
+}
+
+/* Reasons Section: Rich Warm Cream + Logo Pink accents */
+:root[data-lang-theme="en"] .reasons-section {
+  background: var(--cream-2);
+  color: var(--espresso);
+  border-block: 1.5px solid #f2b7bf;
+}
+
+:root[data-lang-theme="en"] .reasons-section .reason-number {
+  color: var(--logo-pink-deep);
+  font-weight: 600;
+}
+
+:root[data-lang-theme="en"] .reasons-section h2 {
+  color: var(--espresso);
+}
+
+:root[data-lang-theme="en"] .reasons-section p {
+  color: #75454e;
+}
+
+/* Gallery Filters & Cards: Warm Cream + Logo Pink */
+:root[data-lang-theme="en"] .ed-text-link {
+  border-bottom-color: var(--logo-pink);
+}
+
+:root[data-lang-theme="en"] .ed-image-action {
+  background: rgba(255, 248, 242, 0.95);
+  color: var(--espresso);
+}
+
+:root[data-lang-theme="en"] .ed-gallery-filters button {
+  background: var(--cream-card);
+  border-color: #edd0c5;
+  color: var(--espresso);
+}
+
+:root[data-lang-theme="en"] .ed-gallery-filters button[aria-pressed="true"] {
+  background: var(--logo-pink-deep);
+  border-color: var(--logo-pink-deep);
+  color: #ffffff;
+}
+
+:root[data-lang-theme="en"] .ed-faq-list summary > svg {
+  color: var(--logo-pink-deep);
+}
+
+/* Visit & Social Sections */
+:root[data-lang-theme="en"] .visit-section {
+  background: var(--cream);
+  border-top-color: #edd0c5;
+}
+
+:root[data-lang-theme="en"] .social-section {
+  background: linear-gradient(135deg, #fe939d 0%, #f86377 48%, #f46370 76%, #e14159 100%);
+  color: var(--espresso);
+  padding-block: 64px;
+  border-top: 1px solid #f0b0b9;
+}
+
+:root[data-lang-theme="en"] .social-content h2,
+:root[data-lang-theme="en"] .social-content p,
+:root[data-lang-theme="en"] .social-links a {
+  color: var(--espresso);
+}
+
+:root[data-lang-theme="en"] .social-content p {
+  opacity: 0.9;
+  font-weight: 500;
+}
+
+:root[data-lang-theme="en"] .social-links a:hover {
+  color: var(--cream);
+}
+
+/* Contact Section: Full Logo Pink + Warm Cream Card */
+:root[data-lang-theme="en"] .contact-section {
+  background: linear-gradient(135deg, #fe939d 0%, #f86377 48%, #e14159 100%);
+  border-top: 1.5px solid #e6a8b0;
+}
+
+:root[data-lang-theme="en"] .contact-grid {
+  background: var(--cream-card);
+  border: 1px solid #f2cbc4;
+  box-shadow: 0 24px 60px -24px rgba(59, 25, 32, 0.22);
+}
+
+:root[data-lang-theme="en"] .contact-copy .eyebrow,
+:root[data-lang-theme="en"] .contact-copy > p:not(.eyebrow),
+:root[data-lang-theme="en"] .contact-meta span {
+  color: #75454e;
+}
+
+:root[data-lang-theme="en"] .contact-copy h2,
+:root[data-lang-theme="en"] .contact-meta a,
+:root[data-lang-theme="en"] .contact-meta p {
+  color: var(--espresso);
+}
+
+:root[data-lang-theme="en"] .contact-meta {
+  border-top-color: #edd0c5;
+  border-bottom-color: #edd0c5;
+}
+
+:root[data-lang-theme="en"] .contact-whatsapp-btn {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #ffffff;
+}
+
+:root[data-lang-theme="en"] .contact-whatsapp-btn:hover {
+  background: var(--brand-hover);
+  border-color: var(--brand-hover);
+  color: #ffffff;
+}
+
+/* Floating WhatsApp Button */
+:root[data-lang-theme="en"] .floating-whatsapp {
+  background: var(--brand);
+  color: #ffffff;
+  border: 1.5px solid var(--cream);
+  box-shadow: 0 8px 24px rgba(200, 50, 74, 0.34);
+}
+
+:root[data-lang-theme="en"] .floating-whatsapp:hover {
+  background: var(--brand-hover);
+  color: #ffffff;
+}
+
+/* Footer: Rich Warm Cream + Logo Pink Top Border */
+:root[data-lang-theme="en"] .site-footer {
+  --footer-paper: var(--cream-2);
+  --footer-ink: var(--espresso);
+  --footer-muted: #75454e;
+  --footer-rule: #e6cbbd;
+  border-top: 2px solid var(--logo-pink);
+}
+
+:root[data-lang-theme="en"] .site-footer .footer-brand:hover,
+:root[data-lang-theme="en"] .site-footer .footer-links a:hover,
+:root[data-lang-theme="en"] .site-footer .footer-top-link:hover {
+  color: var(--logo-pink-deep);
+}
+
+/* Collection & About pages in Logo Pink + Cream combo */
+:root[data-lang-theme="en"] .collection-page {
+  --collection-paper: var(--cream);
+  --collection-ink: var(--espresso);
+  --collection-muted: #75454e;
+}
+
+:root[data-lang-theme="en"] .collection-story-card,
+:root[data-lang-theme="en"] .about-value-card,
+:root[data-lang-theme="en"] .about-boutique {
+  background: var(--cream-card);
+  border-color: #edd0c5;
+}
+
+:root[data-lang-theme="en"] .collection-guide-item,
+:root[data-lang-theme="en"] .about-step-card {
+  background: var(--cream-2);
+  border-color: #edd0c5;
+}
+
+:root[data-lang-theme="en"] .collection-visit,
+:root[data-lang-theme="en"] .about-story,
+:root[data-lang-theme="en"] .about-cta {
+  background: linear-gradient(135deg, #fe939d 0%, #f86377 48%, #f46370 76%, #e14159 100%);
+  border-color: #e6a8b0;
+  color: var(--espresso);
+}
+
+:root[data-lang-theme="en"] .collection-visit-copy .eyebrow,
+:root[data-lang-theme="en"] .collection-visit-copy h2,
+:root[data-lang-theme="en"] .collection-visit-copy p,
+:root[data-lang-theme="en"] .about-story-copy .eyebrow,
+:root[data-lang-theme="en"] .about-story-copy h2,
+:root[data-lang-theme="en"] .about-story-copy p,
+:root[data-lang-theme="en"] .about-cta h2,
+:root[data-lang-theme="en"] .about-cta p {
+  color: var(--espresso);
+}
+
+:root[data-lang-theme="en"] .collection-visit-copy p,
+:root[data-lang-theme="en"] .about-story-copy p,
+:root[data-lang-theme="en"] .about-cta p {
+  opacity: 0.9;
+}
+
+:root[data-lang-theme="en"] .collection-visit-btn:not(.button-outline),
+:root[data-lang-theme="en"] .about-cta .about-btn-primary {
+  background: var(--cream);
+  border-color: var(--cream);
+  color: var(--espresso);
+  font-weight: 600;
+  box-shadow: 0 8px 22px rgba(59, 25, 32, 0.14);
+}
+
+:root[data-lang-theme="en"] .collection-visit-btn:not(.button-outline):hover,
+:root[data-lang-theme="en"] .about-cta .about-btn-primary:hover {
+  background: var(--cream-2);
+  border-color: var(--espresso);
+  color: var(--espresso);
+}
+
+:root[data-lang-theme="en"] .collection-visit-btn.button-outline,
+:root[data-lang-theme="en"] .about-cta .about-btn-secondary {
+  background: transparent;
+  border-color: var(--espresso);
+  color: var(--espresso);
+}
+
+:root[data-lang-theme="en"] .collection-visit-btn.button-outline:hover,
+:root[data-lang-theme="en"] .about-cta .about-btn-secondary:hover {
+  background: var(--cream);
+  border-color: var(--cream);
+  color: var(--espresso);
+}
+
+:root[data-lang-theme="en"] .collection-enquire,
+:root[data-lang-theme="en"] .about-btn-primary {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #ffffff;
+}
+
+:root[data-lang-theme="en"] .collection-enquire:hover,
+:root[data-lang-theme="en"] .about-btn-primary:hover {
+  background: var(--brand-hover);
+  border-color: var(--brand-hover);
+}
+
+:root[data-lang-theme="en"] .about-map-pill,
+:root[data-lang-theme="en"] .cf-arrow {
+  background: rgba(255, 248, 242, 0.94);
+  border-color: #e6bfb5;
+  color: var(--espresso);
+}
+
+/* Catalogue page in Logo Pink + Cream combo */
+:root[data-lang-theme="en"] .shop-catalogue {
+  background: var(--cream);
+  color: var(--espresso);
+}
+
+:root[data-lang-theme="en"] .shop-intro h1 {
+  color: var(--espresso);
+}
+
+:root[data-lang-theme="en"] .shop-subtitle,
+:root[data-lang-theme="en"] .shop-filter-heading {
+  color: #75454e;
+}
+
+:root[data-lang-theme="en"] .shop-search-box,
+:root[data-lang-theme="en"] .shop-select,
+:root[data-lang-theme="en"] .shop-pill,
+:root[data-lang-theme="en"] .shop-card {
+  background: var(--cream-card);
+  border-color: #edd0c5;
+  color: var(--espresso);
+}
+
+:root[data-lang-theme="en"] .shop-pill.is-active {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #ffffff;
+}
+
+:root[data-lang-theme="en"] .farline-lightbox,
+:root[data-lang-theme="en"] .farline-pdp {
+  background: var(--cream);
+  color: var(--espresso);
+}
+
+:root[data-lang-theme="en"] .search-dialog {
+  background: var(--cream-card);
+  color: var(--espresso);
+  border: 1.5px solid var(--logo-pink);
+}
+
+:root[data-lang-theme="en"] ::selection {
+  background: rgba(244, 99, 112, 0.3);
+  color: var(--espresso);
+}
+
+@media (max-width: 1179px) {
+  :root[data-lang-theme="en"] .main-nav {
+    background: var(--cream);
+    border-bottom: 2px solid var(--logo-pink);
+  }
+}
+
+/* ─── Organic Lobed Theme Reveal (000h by Cojeev View Transition) ─────── */
+:root[data-theme-reveal]::view-transition {
+  pointer-events: none;
+}
+
+:root[data-theme-reveal]::view-transition-group(root) {
+  animation: none;
+}
+
+:root[data-theme-reveal]::view-transition-image-pair(root) {
+  isolation: isolate;
+}
+
+:root[data-theme-reveal]::view-transition-old(root),
+:root[data-theme-reveal]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+  opacity: 1;
+}
+
+:root[data-theme-reveal]::view-transition-old(root) {
+  z-index: 1;
+}
+
+:root[data-theme-reveal]::view-transition-new(root) {
+  z-index: 2;
+  will-change: clip-path;
+}

@@ -7,7 +7,7 @@ export default defineConfig({
   server: {
     host: '0.0.0.0',
     allowedHosts: [
-      'facilitate-leather-translation-gotta.trycloudflare.com'
+      'porter-auction-tin-boulevard.trycloudflare.com'
     ],
     port: 5173,
     strictPort: true

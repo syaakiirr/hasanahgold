@@ -1,89 +1,115 @@
 import { useState } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { jewellery } from '../data/jewellery';
+import { useLanguage } from '../contexts/LanguageContext';
 import { CoverflowCarousel } from './ui/coverflow-carousel';
 import WhatsAppLink from './WhatsAppLink';
 import '../styles/collection.css';
 
-const slides = jewellery.map((item) => ({
-  id: item.id,
-  src: `/images/collection/${item.id}.webp`,
-  alt: `Rekaan ${item.name.toLowerCase()} dengan pencahayaan studio hangat`,
-  title: item.name,
-  subtitle: item.detail,
-}));
-
-const inspirationStories = [
-  {
-    id: 'harian',
-    tag: 'INSPIRASI GAYA · HARIAN',
-    title: 'Ringkas dari pagi ke malam',
-    description:
-      'Padankan cincin jalinan halus bersama rantai sauh atau stud minimalis untuk gaya kemas yang selesa dipakai setiap hari.',
-    image: '/images/inspiration/daily-rings.jpg',
-    alt: 'Inspirasi pemakaian harian dengan susunan cincin emas 916 pada jari',
-    cta: 'Terokai pilihan harian di Katalog',
-    href: '/katalog/',
-  },
-  {
-    id: 'majlis',
-    tag: 'INSPIRASI GAYA · MAJLIS & RAYA',
-    title: 'Seri berlapis untuk hari istimewa',
-    description:
-      'Gabungkan bangle bertekstur, gelang bertaut dan rantai pintal untuk menaikkan seri persalinan majlis, pertunangan atau Aidilfitri.',
-    image: '/images/editorial/hero-worn-gold.webp',
-    alt: 'Visual editorial wanita berhijab menggayakan bangle, gelang dan cincin emas 916',
-    cta: 'Lihat semua rekaan di Katalog',
-    href: '/katalog/',
-  },
-  {
-    id: 'hadiah',
-    tag: 'INSPIRASI GAYA · HADIAH',
-    title: 'Tanda ingatan yang kekal bermakna',
-    description:
-      'Loket berukir, subang stud simpul atau cincin permata bunga sering dipilih sebagai hadiah buat ibu, pasangan atau diri sendiri.',
-    image: '/images/inspiration/gift-set.jpg',
-    alt: 'Inspirasi set hadiah barang kemas emas 916 tersusun dalam kotak baldu',
-    cta: 'Cari idea hadiah di Katalog',
-    href: '/katalog/',
-  },
-] as const;
-
-const discoveryTips = [
-  {
-    num: '01',
-    title: 'Mulakan dengan satu tumpuan',
-    body: 'Pilih satu rekaan utama seperti bangle pintal atau loket kerawang, kemudian imbangkan dengan rantai atau cincin yang lebih halus.',
-  },
-  {
-    num: '02',
-    title: 'Utamakan keselesaan saiz & panjang',
-    body: 'Panjang rantai dan bukaan gelang memberi rasa berbeza di badan. Rujuk kod rekaan di Katalog sebelum semak saiz di WhatsApp.',
-  },
-  {
-    num: '03',
-    title: 'Beza visual inspirasi & stok kaunter',
-    body: 'Halaman ini memaparkan idea gaya dan kategori utama. Untuk senarai rekaan individu terkini, buka Katalog atau hubungi kaunter.',
-  },
-] as const;
-
 export default function CollectionPage() {
+  const { lang, tr } = useLanguage();
   const [selected, setSelected] = useState(0);
   const item = jewellery[selected];
+
+  const slides = jewellery.map((entry) => {
+    const title = lang === 'en' ? entry.nameEn : entry.name;
+    const subtitle = lang === 'en' ? entry.detailEn : entry.detail;
+    return {
+      id: entry.id,
+      src: `/images/collection/${entry.id}.webp`,
+      alt: tr(`Rekaan ${entry.name.toLowerCase()} dengan pencahayaan studio hangat`, `${entry.nameEn} design in warm studio lighting`),
+      title,
+      subtitle,
+    };
+  });
+
+  const inspirationStories = [
+    {
+      id: 'harian',
+      tag: tr('INSPIRASI GAYA · HARIAN', 'STYLE INSPIRATION · DAILY WEAR'),
+      title: tr('Ringkas dari pagi ke malam', 'Effortless from morning to evening'),
+      description: tr(
+        'Padankan cincin jalinan halus bersama rantai sauh atau stud minimalis untuk gaya kemas yang selesa dipakai setiap hari.',
+        'Pair a delicate woven ring with an anchor chain or minimalist studs for a refined everyday look.',
+      ),
+      image: '/images/inspiration/daily-rings.jpg',
+      alt: tr('Inspirasi pemakaian harian dengan susunan cincin emas 916 pada jari', 'Daily wear inspiration featuring stacked 916 gold rings'),
+      cta: tr('Terokai pilihan harian di Katalog', 'Explore daily pieces in Catalogue'),
+      href: '/katalog/',
+    },
+    {
+      id: 'majlis',
+      tag: tr('INSPIRASI GAYA · MAJLIS & RAYA', 'STYLE INSPIRATION · OCCASIONS & FESTIVE'),
+      title: tr('Seri berlapis untuk hari istimewa', 'Layered radiance for milestone celebrations'),
+      description: tr(
+        'Gabungkan bangle bertekstur, gelang bertaut dan rantai pintal untuk menaikkan seri persalinan majlis, pertunangan atau Aidilfitri.',
+        'Layer textured bangles, interlinked bracelets and twisted chains to elevate wedding, engagement or festive ensembles.',
+      ),
+      image: '/images/editorial/hero-worn-gold.webp',
+      alt: tr('Visual editorial wanita berhijab menggayakan bangle, gelang dan cincin emas 916', 'Editorial visual of a hijabi woman styled with 916 gold bangles and rings'),
+      cta: tr('Lihat semua rekaan di Katalog', 'View all designs in Catalogue'),
+      href: '/katalog/',
+    },
+    {
+      id: 'hadiah',
+      tag: tr('INSPIRASI GAYA · HADIAH', 'STYLE INSPIRATION · GIFTING'),
+      title: tr('Tanda ingatan yang kekal bermakna', 'Keepsakes that carry lasting meaning'),
+      description: tr(
+        'Loket berukir, subang stud simpul atau cincin permata bunga sering dipilih sebagai hadiah buat ibu, pasangan atau diri sendiri.',
+        'Engraved pendants, knot stud earrings and floral rings are cherished gifts for mothers, partners or yourself.',
+      ),
+      image: '/images/inspiration/gift-set.jpg',
+      alt: tr('Inspirasi set hadiah barang kemas emas 916 tersusun dalam kotak baldu', '916 gold jewellery gift set arranged in a velvet box'),
+      cta: tr('Cari idea hadiah di Katalog', 'Find gift ideas in Catalogue'),
+      href: '/katalog/',
+    },
+  ] as const;
+
+  const discoveryTips = [
+    {
+      num: '01',
+      title: tr('Mulakan dengan satu tumpuan', 'Start with one focal piece'),
+      body: tr(
+        'Pilih satu rekaan utama seperti bangle pintal atau loket kerawang, kemudian imbangkan dengan rantai atau cincin yang lebih halus.',
+        'Choose a signature hero piece such as a twisted bangle or filigree pendant, then balance it with finer chains or rings.',
+      ),
+    },
+    {
+      num: '02',
+      title: tr('Utamakan keselesaan saiz & panjang', 'Prioritise comfortable sizing & length'),
+      body: tr(
+        'Panjang rantai dan bukaan gelang memberi rasa berbeza di badan. Rujuk kod rekaan di Katalog sebelum semak saiz di WhatsApp.',
+        'Chain lengths and bangle openings wear differently on everyone. Reference the design code in our Catalogue before confirming your size on WhatsApp.',
+      ),
+    },
+    {
+      num: '03',
+      title: tr('Beza visual inspirasi & stok kaunter', 'Inspiration visuals vs live store stock'),
+      body: tr(
+        'Halaman ini memaparkan idea gaya dan kategori utama. Untuk senarai rekaan individu terkini, buka Katalog atau hubungi kaunter.',
+        'This page highlights styling ideas and core categories. For individual designs currently in stock, browse our Catalogue or message our counter.',
+      ),
+    },
+  ] as const;
+
+  const itemName = lang === 'en' ? item.nameEn : item.name;
+  const itemDesign = lang === 'en' ? item.designEn : item.design;
+  const itemDesc = lang === 'en' ? item.descriptionEn : item.description;
+
   return (
     <div className="collection-page">
       <header className="collection-heading container">
         <div className="collection-topline">
           <a href="/">
-            <ArrowLeft size={14} /> Utama
+            <ArrowLeft size={14} /> {tr('Utama', 'Home')}
           </a>
-          <span>HASANAH GOLD / INSPIRASI KOLEKSI</span>
-          <span>08 KATEGORI</span>
+          <span>{tr('HASANAH GOLD / INSPIRASI KOLEKSI', 'HASANAH GOLD / COLLECTION INSPIRATION')}</span>
+          <span>{tr('08 KATEGORI', '08 CATEGORIES')}</span>
         </div>
-        <h1 className="sr-only">Koleksi Hasanah Gold</h1>
+        <h1 className="sr-only">{tr('Koleksi Hasanah Gold', 'Hasanah Gold Collections')}</h1>
       </header>
 
-      <section className="collection-gallery" aria-label="Pilihan barang kemas" data-reveal>
+      <section className="collection-gallery" aria-label={tr('Pilihan barang kemas', 'Jewellery selection')} data-reveal>
         <CoverflowCarousel
           slides={slides}
           onSelect={setSelected}
@@ -95,13 +121,13 @@ export default function CollectionPage() {
           showCaption
           showPagination
           showNavigation
-          label="Lapan koleksi emas"
+          label={tr('Lapan koleksi emas', 'Eight gold collections')}
         />
         <noscript>
           <div className="collection-noscript">
             {jewellery.map((product) => (
-              <WhatsAppLink code={product.code} subject={product.name} key={product.id}>
-                {product.name}
+              <WhatsAppLink code={product.code} subject={lang === 'en' ? product.nameEn : product.name} key={product.id}>
+                {lang === 'en' ? product.nameEn : product.name}
               </WhatsAppLink>
             ))}
           </div>
@@ -113,16 +139,16 @@ export default function CollectionPage() {
           </span>
           <div className="collection-selection-copy">
             <p className="eyebrow">
-              Kod rujukan {item.code} · {item.english} / {item.design}
+              {tr('Kod rujukan', 'Reference code')} {item.code} · {item.english} / {itemDesign}
             </p>
-            <p>{item.description}</p>
+            <p>{itemDesc}</p>
           </div>
           <div className="collection-selection-actions">
-            <WhatsAppLink className="button collection-enquire" code={item.code} subject={item.name}>
-              Tanya stok &amp; harga ({item.code})
+            <WhatsAppLink className="button collection-enquire" code={item.code} subject={itemName}>
+              {tr(`Tanya stok & harga (${item.code})`, `Check stock & price (${item.code})`)}
             </WhatsAppLink>
             <a className="button button-outline collection-catalogue-btn" href="/katalog/">
-              Buka Katalog <ArrowRight size={14} aria-hidden="true" />
+              {tr('Buka Katalog', 'Open Catalogue')} <ArrowRight size={14} aria-hidden="true" />
             </a>
           </div>
         </div>
@@ -131,11 +157,14 @@ export default function CollectionPage() {
       <section className="collection-inspiration container" aria-labelledby="inspiration-heading" data-reveal>
         <div className="collection-section-head">
           <div>
-            <p className="eyebrow">Inspirasi &amp; Gaya Pemakaian</p>
-            <h2 id="inspiration-heading">Temui gaya yang serasi dengan acara anda</h2>
+            <p className="eyebrow">{tr('Inspirasi & Gaya Pemakaian', 'Styling & Wear Inspiration')}</p>
+            <h2 id="inspiration-heading">{tr('Temui gaya yang serasi dengan acara anda', 'Discover styles tailored to every occasion')}</h2>
           </div>
           <p className="collection-section-note">
-            Foto inspirasi gaya untuk membantu anda membayangkan padanan sebelum memilih rekaan di Katalog.
+            {tr(
+              'Foto inspirasi gaya untuk membantu anda membayangkan padanan sebelum memilih rekaan di Katalog.',
+              'Styling visuals to help you envision pairings before selecting your design in the Catalogue.',
+            )}
           </p>
         </div>
         <div className="collection-story-grid">
@@ -159,8 +188,8 @@ export default function CollectionPage() {
 
       <section className="collection-guide container" aria-labelledby="discovery-guide-heading" data-reveal>
         <div className="collection-guide-head">
-          <p className="eyebrow">Panduan Discovery</p>
-          <h2 id="discovery-guide-heading">Cara mudah memilih sebelum ke butik</h2>
+          <p className="eyebrow">{tr('Panduan Discovery', 'Discovery Guide')}</p>
+          <h2 id="discovery-guide-heading">{tr('Cara mudah memilih sebelum ke butik', 'How to choose with ease before visiting')}</h2>
         </div>
         <div className="collection-guide-grid">
           {discoveryTips.map((tip) => (
@@ -177,31 +206,33 @@ export default function CollectionPage() {
         <div className="collection-editorial-photo" data-reveal>
           <img
             src="/images/collection/bangles.webp"
-            alt="Perincian ukiran pada rekaan bangle emas"
+            alt={tr('Perincian ukiran pada rekaan bangle emas', 'Engraved detailing on a 916 gold bangle')}
             width="1024"
             height="1024"
             loading="lazy"
           />
-          <span>PERINCIAN HALUS</span>
+          <span>{tr('PERINCIAN HALUS', 'FINE CRAFTSMANSHIP')}</span>
         </div>
         <div className="collection-visit-copy" data-reveal>
           <p className="eyebrow">Hasanah Gold · Panji Curve</p>
           <h2>
-            <span data-text-reveal>Yang indah dipandang. </span>
+            <span data-text-reveal>{tr('Yang indah dipandang.', 'Beautiful to behold.')} </span>
             <span data-text-reveal>
-              <em>Lebih indah dicuba.</em>
+              <em>{tr('Lebih indah dicuba.', 'Even better worn.')}</em>
             </span>
           </h2>
           <p>
-            Rasa beratnya di tangan, cari saiz yang selesa di jari. Singgah ke kedai untuk memilih barang kemas
-            bersama kami.
+            {tr(
+              'Rasa beratnya di tangan, cari saiz yang selesa di jari. Singgah ke kedai untuk memilih barang kemas bersama kami.',
+              'Feel the weight in your hand and find the most comfortable fit. Visit our boutique to explore our pieces in person.',
+            )}
           </p>
           <div className="collection-visit-actions">
             <a className="button collection-visit-btn" href="/katalog/">
-              Terokai Katalog Penuh <ArrowRight size={14} aria-hidden="true" />
+              {tr('Terokai Katalog Penuh', 'Explore Full Catalogue')} <ArrowRight size={14} aria-hidden="true" />
             </a>
             <a className="button button-outline collection-visit-btn" href="/#visit">
-              Temui kami di Kuala Terengganu
+              {tr('Temui kami di Kuala Terengganu', 'Visit us in Kuala Terengganu')}
             </a>
           </div>
         </div>
