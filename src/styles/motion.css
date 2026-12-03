@@ -1,7 +1,3 @@
-@view-transition {
-  navigation: auto;
-}
-
 html {
   scroll-behavior: smooth;
 }
@@ -12,8 +8,22 @@ html {
 }
 
 @keyframes page-enter {
-  from { transform: translateY(8px); }
-  to { transform: none; }
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes card-enter {
+  from { opacity: 0; transform: translateY(14px) scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+
+.reveal-pending {
+  opacity: 0;
+}
+
+.shop-card {
+  animation: card-enter 420ms var(--ease-luxury) both;
+  animation-delay: calc(min(var(--card-i, 0), 11) * 45ms);
 }
 
 @keyframes pdp-enter {

@@ -29,7 +29,6 @@
 .lang-btn.is-active {
   background: var(--brand);
   color: #ffffff;
-  box-shadow: 0 2px 8px rgba(225, 65, 89, 0.28);
 }
 
 /* ─── Logo Pink + Warm Cream Combo (Active when ENG is selected) ─────────── */
@@ -111,7 +110,6 @@
 :root[data-lang-theme="en"] .lang-btn.is-active {
   background: var(--logo-pink-deep);
   color: #ffffff;
-  box-shadow: 0 2px 10px rgba(225, 65, 89, 0.34);
 }
 
 /* Editorial Home base (Warm Cream) */

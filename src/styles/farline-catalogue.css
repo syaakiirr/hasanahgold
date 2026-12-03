@@ -18,9 +18,9 @@
 
 .shop-intro h1 {
   font-family: var(--font-display);
-  font-size: clamp(36px, 3.8vw, 52px);
+  font-size: clamp(26px, 2.8vw, 38px);
   font-weight: 500;
-  line-height: 1.06;
+  line-height: 1.08;
   letter-spacing: -.025em;
   color: #1e1812;
   margin: 0;

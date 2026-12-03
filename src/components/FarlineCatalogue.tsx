@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { Suspense, lazy, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { ArrowLeft, ArrowRight, RotateCcw, Search, X } from 'lucide-react';
 import {
   catalogueCategories,
@@ -288,7 +288,11 @@ export default function FarlineCatalogue() {
                   const pName = lang === 'en' ? product.nameEn : product.name;
                   const pBadge = lang === 'en' ? product.badgeEn : product.badge;
                   return (
-                    <article className="shop-card" key={product.id}>
+                    <article
+                      className="shop-card"
+                      key={product.id}
+                      style={{ '--card-i': index } as CSSProperties}
+                    >
                       <button
                         type="button"
                         className="shop-card-btn"
@@ -300,7 +304,7 @@ export default function FarlineCatalogue() {
                           <JewelleryImage
                             src={product.image}
                             alt={product.alt}
-                            priority={index < 3}
+                            priority={index < 8}
                           />
                           {pBadge && (
                             <span className="shop-card-badge">

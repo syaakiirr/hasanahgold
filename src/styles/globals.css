@@ -6,7 +6,7 @@ body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(
 button, input { font: inherit; } button, a { -webkit-tap-highlight-color: transparent; } button { cursor: pointer; }
 a { color: inherit; text-decoration: none; } img { display: block; width: 100%; height: 100%; object-fit: cover; }
 h1,h2,h3,p,figure { margin: 0; } h1,h2,h3 { font-weight: 500; letter-spacing: -.01em; line-height: 1.2; }
-h1 { font-size: clamp(28px,3.34vw,56px); } h2 { font-size: clamp(24px,2.92vw,46px); } h3 { font-size: 22px; }
+h1 { font-size: clamp(24px,2.5vw,38px); } h2 { font-size: clamp(21px,2.15vw,32px); } h3 { font-size: 18px; }
 address { font-style: normal; } button { color: inherit; } :focus-visible { outline: 2px solid var(--brand); outline-offset: 5px; }
 .container { width: calc(100% - 2 * var(--gutter)); margin-inline: auto; max-width: 1840px; }
 .section { padding-block: 100px; } .eyebrow { text-transform: uppercase; font-size: 11px; letter-spacing: .11em; line-height: 1.6; }
@@ -42,7 +42,7 @@ address { font-style: normal; } button { color: inherit; } :focus-visible { outl
 .contact-grid { display: grid; grid-template-columns: 1.05fr .95fr; background: #fffcf7; border: 1px solid #e4dccf; box-shadow: 0 24px 60px -30px #2e211524; min-height: 500px; overflow: hidden; }
 .contact-copy { padding: clamp(36px, 5vw, 72px); align-self: center; display: flex; flex-direction: column; align-items: flex-start; }
 .contact-copy .eyebrow { color: #746a5d; letter-spacing: .16em; }
-.contact-copy h2 { font-size: clamp(32px, 3.4vw, 48px); line-height: 1.08; margin-top: 18px; color: #34291f; }
+.contact-copy h2 { font-size: clamp(24px, 2.3vw, 34px); line-height: 1.12; margin-top: 18px; color: #34291f; }
 .contact-copy h2 em { font-style: normal; font-weight: 600; color: var(--brand); }
 .contact-copy > p:not(.eyebrow) { max-width: 430px; color: #746a5d; margin-block: 22px 28px; font-size: 14.5px; line-height: 1.85; }
 .contact-meta { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 24px; padding-block: 20px; margin-bottom: 28px; border-top: 1px solid #e4dccf; border-bottom: 1px solid #e4dccf; }

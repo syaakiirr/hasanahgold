@@ -11,35 +11,47 @@ export function usePageMotion(key?: string) {
 
     const observer = new IntersectionObserver(
       (entries) => {
+        let stagger = 0;
         for (const entry of entries) {
           if (!entry.isIntersecting) continue;
           observer.unobserve(entry.target);
+          entry.target.classList.remove('reveal-pending');
           if (reduced.matches || entry.target.contains(document.activeElement)) continue;
 
-          // Subtle upward settle without dropping opacity to 0 (prevents flash/rollback on scroll)
           const isText = entry.target.hasAttribute('data-text-reveal');
+          const lineIndex = isText ? [...entry.target.parentElement!.children].indexOf(entry.target) : stagger++;
+          const delay = isText ? lineIndex * 85 : Math.min(lineIndex * 55, 220);
+
           const animation = entry.target.animate(
             isText
-              ? [{ transform: 'translateY(10px)' }, { transform: 'none' }]
-              : [{ transform: 'translateY(14px)' }, { transform: 'none' }],
-            { duration: 520, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
+              ? [
+                  { opacity: 0, transform: 'translateY(16px)', clipPath: 'inset(0 0 100% 0)' },
+                  { opacity: 1, transform: 'none', clipPath: 'inset(0)' },
+                ]
+              : [
+                  { opacity: 0, transform: 'translateY(18px)' },
+                  { opacity: 1, transform: 'none' },
+                ],
+            { duration: 560, delay, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'backwards' },
           );
           animations.add(animation);
           animation.onfinish = animation.oncancel = () => animations.delete(animation);
         }
       },
-      { threshold: 0.08 },
+      { threshold: 0.06 },
     );
 
-    // Content stays visible if JavaScript, observers, or animations are unavailable.
+    // Hide only below-the-fold elements *before* they enter the viewport so they never flash/rollback
     document.querySelectorAll('[data-reveal], [data-text-reveal]').forEach((element) => {
       if (element.getBoundingClientRect().top > initialFold) {
+        element.classList.add('reveal-pending');
         observer.observe(element);
       }
     });
 
     const stop = () => {
       for (const animation of animations) animation.cancel();
+      document.querySelectorAll('.reveal-pending').forEach((el) => el.classList.remove('reveal-pending'));
     };
     const preference = () => {
       if (reduced.matches) stop();
