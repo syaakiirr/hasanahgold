@@ -39,12 +39,12 @@ export function whatsappUrl(subject?: string, code?: string, lang: Language = 'b
 export const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${business.name}, ${business.address}`)}`;
 
 export const navigation = [
-  ['home', 'Utama'], ['collections', 'Koleksi'], ['catalogue', 'Katalog'], ['about', 'Tentang kami'],
+  ['home', 'Utama'], ['collections', 'Art of Gold'], ['catalogue', 'Katalog'], ['about', 'Tentang kami'],
   ['contact', 'Hubungi'],
 ] as const;
 
 export const navigationEn = [
-  ['home', 'Home'], ['collections', 'Collections'], ['catalogue', 'Catalogue'], ['about', 'About Us'],
+  ['home', 'Home'], ['collections', 'The Art of Gold'], ['catalogue', 'Catalogue'], ['about', 'About Us'],
   ['contact', 'Contact'],
 ] as const;
 

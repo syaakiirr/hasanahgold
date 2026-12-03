@@ -59,7 +59,7 @@ export default function EditorialHome() {
               )}
             </p>
             <div className="ed-hero-actions" data-reveal>
-              <a className="ed-button" href="/koleksi/">{tr('Lihat koleksi', 'View collections')}</a>
+              <a className="ed-button" href="/koleksi/">{tr('Lihat Art of Gold', 'Explore The Art of Gold')}</a>
               <WhatsAppLink className="ed-text-link">{tr('Tanya harga di WhatsApp', 'Enquire on WhatsApp')}</WhatsAppLink>
             </div>
           </div>

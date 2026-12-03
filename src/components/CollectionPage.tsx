@@ -96,6 +96,45 @@ export default function CollectionPage() {
   const itemDesign = lang === 'en' ? item.designEn : item.design;
   const itemDesc = lang === 'en' ? item.descriptionEn : item.description;
 
+  const goldFilms = [
+    {
+      id: 'cincin',
+      src: '/videos/koleksi/cincin.mp4',
+      poster: '/images/collection/rings.webp',
+      badge: tr('CINCIN · 916', 'RINGS · 916'),
+      title: tr('Cincin Emas', 'Gold Rings'),
+      caption: tr('Ukiran halus & kilauan emas tulen di jari.', 'Delicate engraving and pure gold radiance on hand.'),
+      href: '/katalog/?category=rings',
+    },
+    {
+      id: 'loket',
+      src: '/videos/koleksi/loket.mp4',
+      poster: '/images/collection/pendants.webp',
+      badge: tr('LOKET · 916', 'PENDANTS · 916'),
+      title: tr('Loket Ukir', 'Carved Pendants'),
+      caption: tr('Rekaan klasik yang menjadi tumpuan di leher.', 'Timeless silhouettes crafted as a graceful focal piece.'),
+      href: '/katalog/?category=pendants',
+    },
+    {
+      id: 'rantai',
+      src: '/videos/koleksi/rantai.mp4',
+      poster: '/images/collection/necklaces.webp',
+      badge: tr('RANTAI · 916', 'NECKLACES · 916'),
+      title: tr('Rantai Leher', 'Gold Necklaces'),
+      caption: tr('Jalinan kemas yang selesa dipakai sepanjang hari.', 'Refined links balanced for effortless all-day wear.'),
+      href: '/katalog/?category=necklaces',
+    },
+    {
+      id: 'subang',
+      src: '/videos/koleksi/subang.mp4',
+      poster: '/images/collection/earrings.webp',
+      badge: tr('SUBANG · 916', 'EARRINGS · 916'),
+      title: tr('Subang Emas', 'Gold Earrings'),
+      caption: tr('Sentuhan seri lembut untuk harian dan majlis.', 'Luminous finishing touches for everyday and occasions.'),
+      href: '/katalog/?category=earrings',
+    },
+  ] as const;
+
   return (
     <div className="collection-page">
       <header className="collection-heading container">
@@ -103,10 +142,10 @@ export default function CollectionPage() {
           <a href="/">
             <ArrowLeft size={14} /> {tr('Utama', 'Home')}
           </a>
-          <span>{tr('HASANAH GOLD / INSPIRASI KOLEKSI', 'HASANAH GOLD / COLLECTION INSPIRATION')}</span>
+          <span>{tr('HASANAH GOLD / ART OF GOLD', 'HASANAH GOLD / THE ART OF GOLD')}</span>
           <span>{tr('08 KATEGORI', '08 CATEGORIES')}</span>
         </div>
-        <h1 className="sr-only">{tr('Koleksi Hasanah Gold', 'Hasanah Gold Collections')}</h1>
+        <h1 className="sr-only">{tr('Art of Gold · Hasanah Gold', 'The Art of Gold · Hasanah Gold')}</h1>
       </header>
 
       <section className="collection-gallery" aria-label={tr('Pilihan barang kemas', 'Jewellery selection')} data-reveal>
@@ -121,7 +160,7 @@ export default function CollectionPage() {
           showCaption
           showPagination
           showNavigation
-          label={tr('Lapan koleksi emas', 'Eight gold collections')}
+          label={tr('Art of Gold · Lapan pilihan emas', 'The Art of Gold · Eight gold selections')}
         />
         <noscript>
           <div className="collection-noscript">
@@ -151,6 +190,47 @@ export default function CollectionPage() {
               {tr('Buka Katalog', 'Open Catalogue')} <ArrowRight size={14} aria-hidden="true" />
             </a>
           </div>
+        </div>
+      </section>
+
+      <section className="collection-films container" aria-labelledby="films-heading" data-reveal>
+        <div className="collection-section-head">
+          <div>
+            <p className="eyebrow">{tr('Filem Pendek · Art of Gold', 'Short Films · The Art of Gold')}</p>
+            <h2 id="films-heading">{tr('Kilauan emas 916 dalam setiap gerak', '916 gold craftsmanship in motion')}</h2>
+          </div>
+          <p className="collection-section-note">
+            {tr(
+              'Lihat perincian cincin, loket, rantai dan subang secara lebih dekat sebelum memilih di Katalog.',
+              'Experience the finer details of our rings, pendants, necklaces and earrings up close.',
+            )}
+          </p>
+        </div>
+        <div className="collection-films-grid">
+          {goldFilms.map((film) => (
+            <article className="collection-film-card" key={film.id}>
+              <div className="collection-film-media">
+                <video
+                  src={film.src}
+                  poster={film.poster}
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload="metadata"
+                  aria-label={film.title}
+                />
+                <span>{film.badge}</span>
+              </div>
+              <div className="collection-film-body">
+                <h3>{film.title}</h3>
+                <p>{film.caption}</p>
+                <a className="collection-film-link" href={film.href}>
+                  {tr('Lihat di Katalog', 'View in Catalogue')} <ArrowRight size={13} aria-hidden="true" />
+                </a>
+              </div>
+            </article>
+          ))}
         </div>
       </section>
 

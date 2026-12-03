@@ -345,6 +345,7 @@
   --collection-muted: #75454e;
 }
 
+:root[data-lang-theme="en"] .collection-film-card,
 :root[data-lang-theme="en"] .collection-story-card,
 :root[data-lang-theme="en"] .about-value-card,
 :root[data-lang-theme="en"] .about-boutique {

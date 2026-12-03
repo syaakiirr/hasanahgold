@@ -32,8 +32,8 @@ export function CategoryShowcase() {
     <section id="collections" className="section collections-section">
       <div className="container">
         <div className="section-heading" data-reveal>
-          <h2>{tr('Kategori barang kemas', 'Jewellery categories')}</h2>
-          <a className="text-link" href="/koleksi/">{tr('Lihat koleksi', 'View collections')}</a>
+          <h2>{tr('Art of Gold', 'The Art of Gold')}</h2>
+          <a className="text-link" href="/koleksi/">{tr('Terokai Art of Gold', 'Explore The Art of Gold')}</a>
         </div>
         <div className="collection-grid">
           {collections.map((category) => (

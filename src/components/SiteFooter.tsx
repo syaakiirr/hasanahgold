@@ -15,13 +15,13 @@ export default function SiteFooter() {
       links: navItems.map(([id, label]) => ({ label, href: navigationHref(id) })),
     },
     {
-      title: tr('Koleksi', 'Collections'),
+      title: tr('Art of Gold', 'The Art of Gold'),
       links: [
         ...collections.slice(0, 4).map((item) => ({
           label: lang === 'en' ? item.english : item.name,
           href: `/koleksi/#${item.id}`,
         })),
-        { label: tr('Semua koleksi', 'All collections'), href: '/koleksi/' },
+        { label: tr('Terokai Art of Gold', 'Explore The Art of Gold'), href: '/koleksi/' },
       ],
     },
     {
