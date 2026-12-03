@@ -197,7 +197,7 @@ export default function CollectionPage() {
         <div className="collection-section-head">
           <div>
             <p className="eyebrow">{tr('Filem Pendek · Art of Gold', 'Short Films · The Art of Gold')}</p>
-            <h2 id="films-heading">{tr('Kilauan emas 916 dalam setiap gerak', '916 gold craftsmanship in motion')}</h2>
+            <h2 id="films-heading">{tr('The Art of 916', 'The Art of 916')}</h2>
           </div>
           <p className="collection-section-note">
             {tr(
@@ -238,7 +238,7 @@ export default function CollectionPage() {
         <div className="collection-section-head">
           <div>
             <p className="eyebrow">{tr('Inspirasi & Gaya Pemakaian', 'Styling & Wear Inspiration')}</p>
-            <h2 id="inspiration-heading">{tr('Temui gaya yang serasi dengan acara anda', 'Discover styles tailored to every occasion')}</h2>
+            <h2 id="inspiration-heading">{tr('Keanggunan untuk Setiap Detik Istimewa.', 'Elegance for Every Occasion.')}</h2>
           </div>
           <p className="collection-section-note">
             {tr(
@@ -269,7 +269,7 @@ export default function CollectionPage() {
       <section className="collection-guide container" aria-labelledby="discovery-guide-heading" data-reveal>
         <div className="collection-guide-head">
           <p className="eyebrow">{tr('Panduan Discovery', 'Discovery Guide')}</p>
-          <h2 id="discovery-guide-heading">{tr('Cara mudah memilih sebelum ke butik', 'How to choose with ease before visiting')}</h2>
+          <h2 id="discovery-guide-heading">{tr('Panduan Mudah Sebelum Kunjungan Anda.', 'Your Guide to a Seamless Visit.')}</h2>
         </div>
         <div className="collection-guide-grid">
           {discoveryTips.map((tip) => (

@@ -134,8 +134,8 @@ export default function AboutPage() {
           <div>
             <p className="eyebrow">{tr('Nilai Kami', 'Our Values')}</p>
             <h2 id="about-values-heading">
-              <span data-text-reveal>{tr('Janji kami kepada', 'Our promise to')} </span>
-              <span data-text-reveal><em>{tr('setiap pelanggan.', 'every customer.')}</em></span>
+              <span data-text-reveal>{tr('Janji Kami,', 'Our Commitment')} </span>
+              <span data-text-reveal><em>{tr('Kepuasan Anda.', 'to You.')}</em></span>
             </h2>
           </div>
           <p className="about-values-note">
@@ -170,8 +170,8 @@ export default function AboutPage() {
         <div className="about-boutique-info" data-reveal>
           <p className="eyebrow">{tr('Butik Kami', 'Our Boutique')}</p>
           <h2>
-            <span data-text-reveal>{tr('Singgah &', 'Drop by &')} </span>
-            <span data-text-reveal><em>{tr('cuba sendiri.', 'try it in person.')}</em></span>
+            <span data-text-reveal>{tr('Hayati Keindahannya', 'Experience the Beauty')} </span>
+            <span data-text-reveal><em>{tr('Secara Dekat.', 'in Person.')}</em></span>
           </h2>
 
           <ul className="about-contact-list">
@@ -230,8 +230,8 @@ export default function AboutPage() {
           <div>
             <p className="eyebrow">{tr('Pengalaman di Butik', 'In-Store Experience')}</p>
             <h2 id="about-experience-heading">
-              <span data-text-reveal>{tr('Cara kami', 'How we')} </span>
-              <span data-text-reveal><em>{tr('melayani anda.', 'serve you.')}</em></span>
+              <span data-text-reveal>{tr('Pengalaman Istimewa', 'The Hasanah Gold')} </span>
+              <span data-text-reveal><em>{tr('Bersama Hasanah Gold.', 'Experience.')}</em></span>
             </h2>
           </div>
           <p className="about-experience-note">

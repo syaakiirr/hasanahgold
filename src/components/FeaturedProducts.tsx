@@ -14,8 +14,8 @@ export default function FeaturedProducts({ curated = false }: { curated?: boolea
           <div>
             <h2>
               {curated
-                ? tr('Mana satu pilihan anda?', 'Which style speaks to you?')
-                : tr('Cari yang sesuai dengan anda.', 'Find pieces made for you.')}
+                ? tr('Gaya Manakah Menawan Hati Anda?', 'Find Your Signature Style.')
+                : tr('Temui Pilihan yang Mencerminkan Diri Anda.', 'Discover Your Signature Piece.')}
             </h2>
             {curated && (
               <p className="image-note" style={{ marginTop: 10 }}>

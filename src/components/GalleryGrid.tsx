@@ -58,8 +58,8 @@ export default function GalleryGrid({ catalogue = false }: { catalogue?: boolean
               <h1 id="ed-collection-title">{tr('Katalog barang kemas.', 'Jewellery catalogue.')}</h1>
             ) : (
               <h2 id="ed-collection-title">
-                <span data-text-reveal>{tr('Pilihan yang ada', 'Designs available')}</span>
-                <span data-text-reveal>{tr('di kedai kami.', 'in our boutique.')}</span>
+                <span data-text-reveal>{tr('Terokai Koleksi Eksklusif', 'Explore Our')}</span>
+                <span data-text-reveal>{tr('di Butik Kami.', 'Boutique Collection.')}</span>
               </h2>
             )}
           </div>

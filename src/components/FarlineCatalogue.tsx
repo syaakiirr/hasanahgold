@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { ArrowLeft, ArrowRight, RotateCcw, Search, X } from 'lucide-react';
 import {
   catalogueCategories,
@@ -40,88 +40,52 @@ function renderProductMedia(
   finishId: (typeof finishes)[number]['id'],
   loadingText: string,
 ) {
+  let viewer: ReactNode = null;
   switch (item.viewer3dId) {
     case 'necklaces':
-      return (
-        <Suspense fallback={<div className="necklace-3d-loading">{loadingText}</div>}>
-          <NecklaceViewer3D finish={finishId} />
-        </Suspense>
-      );
+      viewer = <NecklaceViewer3D finish={finishId} />;
+      break;
     case 'rings':
-      return (
-        <Suspense fallback={<div className="necklace-3d-loading">{loadingText}</div>}>
-          <RingViewer3D finish={finishId} />
-        </Suspense>
-      );
+      viewer = <RingViewer3D finish={finishId} />;
+      break;
     case 'bracelets':
-      return (
-        <Suspense fallback={<div className="necklace-3d-loading">{loadingText}</div>}>
-          <BraceletViewer3D finish={finishId} />
-        </Suspense>
-      );
+      viewer = <BraceletViewer3D finish={finishId} />;
+      break;
     case 'bangles':
-      return (
-        <Suspense fallback={<div className="necklace-3d-loading">{loadingText}</div>}>
-          <BangleViewer3D finish={finishId} />
-        </Suspense>
-      );
+      viewer = <BangleViewer3D finish={finishId} />;
+      break;
     case 'pendants':
-      return (
-        <Suspense fallback={<div className="necklace-3d-loading">{loadingText}</div>}>
-          <PendantViewer3D finish={finishId} />
-        </Suspense>
-      );
+      viewer = <PendantViewer3D finish={finishId} />;
+      break;
     case 'anklets':
-      return (
-        <Suspense fallback={<div className="necklace-3d-loading">{loadingText}</div>}>
-          <AnkletViewer3D finish={finishId} />
-        </Suspense>
-      );
+      viewer = <AnkletViewer3D finish={finishId} />;
+      break;
     case 'accessories':
-      return (
-        <Suspense fallback={<div className="necklace-3d-loading">{loadingText}</div>}>
-          <AccessoriesViewer3D finish={finishId} />
-        </Suspense>
-      );
+      viewer = <AccessoriesViewer3D finish={finishId} />;
+      break;
     case 'earrings':
-      return (
-        <Suspense fallback={<div className="necklace-3d-loading">{loadingText}</div>}>
-          <EarringsViewer3D finish={finishId} />
-        </Suspense>
-      );
+      viewer = <EarringsViewer3D finish={finishId} />;
+      break;
     case 'floral-ring':
-      return (
-        <Suspense fallback={<div className="necklace-3d-loading">{loadingText}</div>}>
-          <FloralRingViewer3D finish={finishId} />
-        </Suspense>
-      );
+      viewer = <FloralRingViewer3D finish={finishId} />;
+      break;
     case 'anchor-necklace':
-      return (
-        <Suspense fallback={<div className="necklace-3d-loading">{loadingText}</div>}>
-          <AnchorNecklaceViewer3D finish={finishId} />
-        </Suspense>
-      );
+      viewer = <AnchorNecklaceViewer3D finish={finishId} />;
+      break;
     case 'knot-studs':
-      return (
-        <Suspense fallback={<div className="necklace-3d-loading">{loadingText}</div>}>
-          <KnotStudsViewer3D finish={finishId} />
-        </Suspense>
-      );
+      viewer = <KnotStudsViewer3D finish={finishId} />;
+      break;
     case 'heart-pendant':
-      return (
-        <Suspense fallback={<div className="necklace-3d-loading">{loadingText}</div>}>
-          <HeartPendantViewer3D finish={finishId} />
-        </Suspense>
-      );
+      viewer = <HeartPendantViewer3D finish={finishId} />;
+      break;
     case 'twisted-bangle':
-      return (
-        <Suspense fallback={<div className="necklace-3d-loading">{loadingText}</div>}>
-          <TwistedBangleViewer3D finish={finishId} />
-        </Suspense>
-      );
+      viewer = <TwistedBangleViewer3D finish={finishId} />;
+      break;
     default:
       return <JewelleryImage key={item.id} src={item.image} alt={item.alt} priority />;
   }
+
+  return <Suspense fallback={<div className="necklace-3d-loading">{loadingText}</div>}>{viewer}</Suspense>;
 }
 
 export default function FarlineCatalogue() {
@@ -218,7 +182,7 @@ export default function FarlineCatalogue() {
         <div className="shop-layout">
           <header className="shop-intro" data-reveal>
             <h1 id="catalogue-title">
-              <span data-text-reveal>{tr('Katalog Kami', 'Our Catalogue')}</span>
+              <span data-text-reveal>{tr('Koleksi Pilihan.', 'The Collection.')}</span>
             </h1>
             <p className="shop-subtitle">{tr('Koleksi emas 916 pilihan khas untuk anda.', 'Curated 916 gold pieces crafted for you.')}</p>
           </header>

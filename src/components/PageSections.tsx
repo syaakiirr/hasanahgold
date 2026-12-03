@@ -99,9 +99,9 @@ export function StoreVisitSection() {
         <div data-reveal>
           <p className="eyebrow">{tr('Lokasi kedai', 'Store location')}</p>
           <h2>
-            {tr('Singgah bila ke', 'Drop by when in')}
+            {tr('Singgahlah Mengunjungi Kami.', 'An Invitation to Visit.')}
             <br />
-            Kuala Terengganu.
+            {tr('Temui kami di Kuala Terengganu.', 'Discover us in Kuala Terengganu.')}
           </h2>
         </div>
         <div className="visit-details" data-reveal>
@@ -150,8 +150,8 @@ export function ContactCTASection() {
         <div className="contact-copy" data-reveal>
           <p className="eyebrow">{tr('HUBUNGI KAMI · PANJI CURVE', 'CONTACT US · PANJI CURVE')}</p>
           <h2 id="contact-title">
-            {tr('Ada yang', 'Found something')}{' '}
-            <em>{tr('anda suka?', 'you love?')}</em>
+            {tr('Temui Kilauan', 'A Piece Worth')}{' '}
+            <em>{tr('yang Menawan Hati.', 'Falling For.')}</em>
           </h2>
           <p>
             {tr(
