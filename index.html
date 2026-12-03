@@ -4,6 +4,15 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#86164f" />
+    <script>
+      try {
+        var __hgLang = localStorage.getItem('hs-gold-lang');
+        if (__hgLang === 'en' || __hgLang === 'bm') {
+          document.documentElement.lang = __hgLang === 'bm' ? 'ms' : 'en';
+          document.documentElement.setAttribute('data-lang-theme', __hgLang);
+        }
+      } catch (e) {}
+    </script>
     <link rel="icon" type="image/jpeg" href="/images/logo/hasanah-gold-logo.jpg" />
     <title>Hasanah Gold | Kedai Emas di Kuala Terengganu</title>
     <meta name="description" content="Temui koleksi cincin, gelang, rantai, subang dan barang kemas di Hasanah Gold, Panji Curve, Kuala Terengganu. Hubungi kami di WhatsApp untuk semak stok, berat, ketulenan dan harga terkini." />
